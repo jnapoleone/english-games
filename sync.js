@@ -135,10 +135,10 @@ function showNote(){
   if(get(K_NOTE)||parentOn())return;
   var d=document.createElement("div");
   d.setAttribute("role","status");
-  d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:480px;margin:0 auto;background:#17191f;color:#f1f2f4;border:1px solid #3a3e48;border-radius:12px;padding:14px;font:500 15px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45)";
+  d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:480px;margin:0 auto;background:#1b2232;color:#ece6d6;border:1px solid #2f3a4f;border-radius:12px;padding:14px;font:500 15px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45)";
   var p=document.createElement("div");p.textContent=NOTE;
   var b=document.createElement("button");b.type="button";b.textContent="Got it";
-  b.style.cssText="display:block;margin:10px 0 0 auto;min-height:40px;padding:0 16px;background:#f1f2f4;color:#17191f;border:0;border-radius:8px;font:600 15px system-ui,-apple-system,sans-serif;cursor:pointer";
+  b.style.cssText="display:block;margin:10px 0 0 auto;min-height:40px;padding:0 16px;background:#ece6d6;color:#1b2232;border:0;border-radius:8px;font:600 15px system-ui,-apple-system,sans-serif;cursor:pointer";
   b.onclick=function(){put(K_NOTE,new Date().toISOString());d.remove()};
   d.appendChild(p);d.appendChild(b);document.body.appendChild(d);
 }

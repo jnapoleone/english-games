@@ -30,6 +30,10 @@ A static, phone-first study site for one high-school English student: course gui
 
 **localStorage keys are permanent.** `unit1Guide.v1`, `unit2Guide.v1`, `unit2Guide2.v1` (tpcastt), `unit3Guide.v1` (macbeth), `unit3Essay.v1`, `unit4Dogs.v1` (fifteen-dogs), `englishSwipe.v1`, `fictionObby.v1`. `sync.js`'s backfill and the home page both read them. Renaming one loses the student's saved progress.
 
+## Visual style ("Night library")
+
+Every page shares one look, copied into each page's inline `<style>` (there's no shared stylesheet): ink-blue background `#141a26`, cards `#1b2232`/`#232c3f`, lines `#2f3a4f`, cream text `#ece6d6`, gold accent `#d4b46a`, sage `#7cc79a` for right/done, coral `#e98878` for wrong. Titles use Fraunces (serif, often an italic gold second line) and body text uses Inter, both from Google Fonts. Each page defines the same `:root` variables (`--bg`, `--card`, `--card2`, `--line`, `--text`, `--dim`, `--faint`, `--accent`, `--good`, `--display`, `--body`), so a new page should copy them from an existing guide.
+
 ## Progress sync (`sync.js`, `sync/Code.gs`)
 
 - Every page includes `<script src="../sync.js">` and calls `window.Sync&&Sync.log(kind,item,result,value)`. Always guard with `window.Sync&&`, because sync must never break a page.

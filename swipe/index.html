@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>English Swipe</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0e0f12">
+<meta name="theme-color" content="#141a26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Swipe">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0f12'/%3E%3Crect x='16' y='12' width='32' height='40' rx='6' fill='none' stroke='%23d4ff3a' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141a26'/%3E%3Crect x='16' y='12' width='32' height='40' rx='6' fill='none' stroke='%23d4b46a' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#0e0f12; --card:#17191e; --card2:#1f2229; --line:#2b2f38; --text:#f2f3f5; --dim:#9aa1ad; --faint:#6b7280;
-  --accent:#d4ff3a; --good:#4ade80; --bad:#ff6b6b; --test:#ff9f43;
-  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#141a26; --card:#1b2232; --card2:#232c3f; --line:#2f3a4f; --text:#ece6d6; --dim:#a3abbb; --faint:#788197;
+  --accent:#d4b46a; --good:#7cc79a; --bad:#e98878; --test:#e7a35a;
+  --display:"Fraunces",Georgia,"Times New Roman",serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit}
 
 /* Top bar */
 .top{position:fixed;inset:0 0 auto 0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;
-  background:linear-gradient(var(--bg) 60%,rgba(14,15,18,0));pointer-events:none}
+  background:linear-gradient(var(--bg) 60%,rgba(20,26,38,0));pointer-events:none}
 .top .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;pointer-events:auto}
 .home{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--dim);text-decoration:none;border:1px solid var(--line)}
 .deckbtn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -51,17 +51,17 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
 .c p{margin:0 0 12px}.c p:last-child{margin-bottom:0}
 .c ul,.c ol{margin:0 0 12px;padding-left:20px}.c li{margin-bottom:6px}
 .c em.k{font-style:normal;color:var(--accent)}
-.ex{background:var(--card2);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px;color:#d6d9df}
+.ex{background:var(--card2);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px;color:#d9d2c0}
 .ex b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px;font-weight:600}
 .opts{display:grid;gap:10px}
 .opt{text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;font-size:16px;line-height:1.35;transition:border-color .15s,background .15s}
 .opt:active{transform:scale(.99)}
 .opt:focus-visible,.deckbtn:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .opt[disabled]{cursor:default}
-.opt.right{border-color:var(--good);background:rgba(74,222,128,.12)}
-.opt.wrong{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.opt.right{border-color:var(--good);background:rgba(124,199,154,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(233,136,120,.1)}
 .opt.fade{opacity:.45}
-.why{display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:#d6d9df}
+.why{display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:#d9d2c0}
 .why.on{display:block}
 .why strong{font-family:var(--display);display:block;font-size:17px;margin-bottom:4px}
 .why .ok{color:var(--good)}.why .no{color:var(--bad)}
@@ -671,7 +671,7 @@ document.getElementById("statsbtn").onclick=()=>{
 function parentBox(){
   if(!(window.Sync&&Sync.on&&Sync.parent))return"";
   const on=Sync.parent.on;
-  return `<div id="pmode" style="border:1px solid ${on?"#6b5a22":"#3a3e48"};background:${on?"#2a2412":"transparent"};border-radius:12px;padding:12px;margin:0 0 14px">
+  return `<div id="pmode" style="border:1px solid ${on?"#6b5a22":"#2f3a4f"};background:${on?"#2a2412":"transparent"};border-radius:12px;padding:12px;margin:0 0 14px">
     <div class="statrow" style="border:0;padding:0"><span><b>Parent mode</b> · ${on?"on":"off"}</span>
     <button class="linkish" id="pmodebtn" style="margin:0;padding:6px 12px;border:1px solid currentColor;border-radius:999px">${on?"Turn off":"Turn on"}</button></div>
     <p class="small" style="margin:8px 0 0">${on?"Pages you open on this device now count as a parent's, not his. Ends after 30 minutes idle, when you tap Turn off, or as soon as a question is answered.":"Viewing decks or guides on a shared device? Turn this on first so your visits aren't counted as his. Answering a question turns it off."}</p></div>`;
