@@ -12,7 +12,7 @@ A static, phone-first study site for one high-school English student: course gui
 ## Layout
 
 - `index.html`: home page. It links every app and shows each app's progress read straight from that app's localStorage key. **The totals are hardcoded** (`/7 LEVELS DONE`, `/13 DECKS DONE`, `/8 SECTIONS READ`, …). Update them when you add sections or decks.
-- Guides (one HTML page each, made of sections with a "done" toggle): `study-guide/` (Unit 1), `poetry/` and `tpcastt/` (Unit 2), `macbeth/` and `essay/` (Unit 3).
+- Guides (one HTML page each, made of sections with a "done" toggle): `study-guide/` (Unit 1), `poetry/` and `tpcastt/` (Unit 2), `macbeth/` and `essay/` (Unit 3), `fifteen-dogs/` (Unit 4 novel study).
 - `swipe/`: English Swipe, a card deck reviewer (learn cards plus multiple-choice check cards) that covers every unit.
 - `fiction-obby/`: an obstacle-course quiz game for Unit 1 with `STAGES`, each holding questions that have fixed string ids.
 - `sync.js` + `sync/Code.gs`: progress sync to a private Google Sheet (see below).
@@ -28,7 +28,7 @@ A static, phone-first study site for one high-school English student: course gui
 - `build.js` extracts `DECKS`/`CARDS` by slicing the source text from `const DECKS=` to `CARDS.forEach`, and Obby's `STAGES` from `const STAGES` to the next `];`, then evaluates the slice. Keep those markers intact and keep that code self-contained.
 - Map ordering in `build.js` interleaves units: Unit 3 guides, then all Swipe decks, then Unit 2 and Unit 1 guides, then Obby stages. When a new guide is added, add it to `GUIDES` and to that interleave.
 
-**localStorage keys are permanent.** `unit1Guide.v1`, `unit2Guide.v1`, `unit2Guide2.v1` (tpcastt), `unit3Guide.v1` (macbeth), `unit3Essay.v1`, `englishSwipe.v1`, `fictionObby.v1`. `sync.js`'s backfill and the home page both read them. Renaming one loses the student's saved progress.
+**localStorage keys are permanent.** `unit1Guide.v1`, `unit2Guide.v1`, `unit2Guide2.v1` (tpcastt), `unit3Guide.v1` (macbeth), `unit3Essay.v1`, `unit4Dogs.v1` (fifteen-dogs), `englishSwipe.v1`, `fictionObby.v1`. `sync.js`'s backfill and the home page both read them. Renaming one loses the student's saved progress.
 
 ## Progress sync (`sync.js`, `sync/Code.gs`)
 

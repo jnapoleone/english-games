@@ -124,6 +124,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
    Definitions follow your teacher's class notes. Examples come from films, games and books outside the course
    wherever a course text would hand over a homework answer (Necklace sheet, Symbolism of Desire chart, Ithaka sheet). */
 const DECKS={
+  dogs:{name:"Fifteen Dogs",sub:"Novel study: allegory, the gods' bet, Babel, themes, motifs and who's who",isNew:true},
   book:{name:"Your No Fear book",sub:"Unit 3: which page to quote, line numbers, Works Cited, the peer checklist",isNew:true},
   essay:{name:"Essay kit",sub:"Unit 3: thesis, PQE, embedding quotes, intro and conclusion",isNew:true},
   macbeth:{name:"Macbeth",sub:"Unit 3: who's who, the five acts, the five key scenes, passage analysis",isNew:true},
@@ -497,6 +498,38 @@ L("book","Page setup","The peer checklist",`<ul><li><b>Top left:</b> full name, 
 Q("book","Page setup","What goes in the top-right header?",["Last name and page number","Full name and due date","The essay title","The course code"],0,"Full name, teacher, course code and due date go on the top left of page one."),
 Q("book","Page setup","Which four lines go at the top left of page one?",["Full name, teacher, course code, due date","Title, author, play, year","Name, grade, school, date","Thesis, topic sentences, conclusion, Works Cited"],0,"Then the title, then the essay."),
 L("book","Wrap-up","Done. Close it.",`<p><b>Ask your teacher:</b></p><ul><li>"How do you want the No Fear edition in my Works Cited?"</li><li>"Can I use the plain-English page to understand a line, as long as I quote the original?"</li></ul><p><b>Notebook, 1 minute:</b> write the MLA book pattern from memory.</p>`,0)
+/* ===== FIFTEEN DOGS, deck key "dogs" (Nov 29): from your teacher's "Important Figures and Concepts" handout and the chapter questions. ===== */
+,L("dogs","Start here","Gods, a bet, fifteen dogs",`<p>In André Alexis's <i>Fifteen Dogs</i>, two Greek gods, <b>Apollo</b> and <b>Hermes</b>, make a bet in a Toronto tavern. To settle it, they give fifteen dogs human minds.</p><p>The dogs are the story. The point is <em class="k">people</em>.</p>`,0),
+L("dogs","Allegory","Allegory",`<p>An <em class="k">extended metaphor</em>, often taken from history or myth, that makes a point about the human condition.</p><ul><li>Fables and fairy tales teach a lesson</li><li><i>Animal Farm</i> stands for the Russian Revolution</li><li><i>Fifteen Dogs</i> uses dogs to talk about human minds, language and groups</li></ul>`,0,T),
+Q("dogs","Allegory","What is an allegory?",["An extended metaphor that makes a point about the human condition","Any story with animals that talk","A true story told in the first person","A poem with a regular rhyme scheme"],0,"Talking animals alone don't make an allegory. The story has to stand for something bigger about people.",T),
+Q("dogs","Allegory","Orwell's Animal Farm is an allegory for…",["The Russian Revolution","The Trojan War","The Tower of Babel","The founding of Toronto"],0,"The farm animals' uprising stands for the Russian Revolution and how the communist movement went wrong.",T),
+L("dogs","The wager","The bet",`<ul><li><b>Apollo:</b> human consciousness is nothing special. Animals with human minds would be even <em class="k">unhappier</em> than people.</li><li><b>Hermes:</b> takes the bet. He wins if <em class="k">at least one dog is happy</em> at the end of its life.</li></ul>`,"So every dog's death is a point on the scoreboard.",T),
+Q("dogs","The wager","What does Apollo believe about human consciousness?",["It's nothing special, and it would make animals unhappy","It's the greatest gift a creature can have","Only gods should be allowed to have it","Dogs already have it"],0,"That's why he bets the dogs will be miserable.",T),
+Q("dogs","The wager","What does Hermes need to win the bet?",["At least one dog has to be happy at the end of its life","All fifteen dogs have to survive","The dogs have to learn to read","The dogs have to forget their new minds"],0,"Just one happy death is enough.",T),
+L("dogs","The gods","Apollo vs Hermes",`<ul><li><b>Apollo:</b> light, poetry, healing, prophecy, knowledge. Vain and beautiful. Lyre and laurel crown.</li><li><b>Hermes:</b> messenger of the gods. A trickster who stole Apollo's cattle as a baby. In some myths, the inventor of speech.</li></ul>`,"Both are sons of Zeus: Apollo's mother is Leto, Hermes's is Maia.",T),
+Q("dogs","The gods","Which god is the messenger of the gods and a trickster?",["Hermes","Apollo","Zeus","Poseidon"],0,"He stole Apollo's cattle on the day he was born.",T),
+Q("dogs","The gods","Apollo is the god of…",["Light, poetry, healing, prophecy and knowledge","War and the sea","Messages, travel and tricks","The underworld"],0,"Often shown with a lyre and a crown of laurels.",T),
+Q("dogs","The gods","In some myths, which god invented speech?",["Hermes","Apollo","Zeus","Hera"],0,"A nice detail: the god of speech bets that minds with language can still lead to happiness."),
+L("dogs","Deus ex machina","God from the machine",`<p>Latin for <em class="k">"god from the machine."</em> In Greek plays, a god was lowered onto the stage to fix the plot.</p><p><b>Today:</b> an impossible problem gets solved by something that appears from nowhere.</p><p><b>In the book:</b> Apollo and Hermes both meddle. Zeus scolds them both, then meddles himself.</p>`,0,T),
+Q("dogs","Deus ex machina","What does deus ex machina mean today?",["An impossible problem solved by something that appears from nowhere","A story narrated by a god","A machine that thinks like a person","A hero with a fatal flaw"],0,"Literally \"god from the machine.\"",T),
+Q("dogs","Deus ex machina","Who scolds Apollo and Hermes for meddling, then steps in himself?",["Zeus","Hades","Ares","Poseidon"],0,"The king of the gods, and their father."),
+L("dogs","Babel","The Tower of Babel",`<p>Genesis 11: people build a tower to reach heaven. God sees it as pride and gives them <em class="k">many languages</em>, so they can't understand each other. The tower is never finished.</p><p>Like <i>Fifteen Dogs</i>, it's a story where a higher power hands out language, and language divides people.</p>`,0,T),
+Q("dogs","Babel","In the Tower of Babel story, why does God give people different languages?",["To stop their prideful tower by confusing them","To reward them for building it","So they could write the Bible","So animals could understand them"],0,"No shared language, no finished tower.",T),
+Q("dogs","Setting","Where is Fifteen Dogs mostly set?",["Toronto: High Park and the Beaches","Ancient Greece","Ottawa, by the canal","A farm in rural England"],0,"Both areas have lots of green space for the dogs. There's a map at the start of the novel.",T),
+L("dogs","Themes","Three topics to turn into themes",`<ol><li>The <b>efficacy</b> (how well it works) of human consciousness</li><li>The <b>limits of language</b> as a form of communication</li><li>The <b>tribalism</b> of religion and tradition</li></ol><p>A topic is a phrase. A <em class="k">theme</em> is a full sentence about it that you can argue.</p>`,0,T),
+Q("dogs","Themes","Which one is a theme, not just a topic?",["Language can connect two minds but never says everything one feels","Language","The limits of language","Words and dogs"],0,"A theme is a full claim you can argue. The others are just topics.",T),
+Q("dogs","Themes","Which is NOT one of the three topics your teacher gave?",["The cost of war","The limits of language","The tribalism of religion and tradition","How well human consciousness works"],0,"The three are consciousness, language and tribalism."),
+L("dogs","Motifs","Four motifs",`<p>A <em class="k">motif</em> is something that keeps coming back and carries extra meaning.</p><ul><li>Death</li><li>The senses of a dog</li><li>Pack politics: alpha vs beta</li><li>How humans treat pets and animals</li></ul>`,0,T),
+Q("dogs","Motifs","What is a motif?",["Something that keeps coming back in a story and carries extra meaning","The main character's goal","The time and place of the story","The last chapter of a novel"],0,"In this book: death, dog senses, pack politics, and how humans treat animals.",T),
+Q("dogs","Motifs","\"Alpha vs beta\" belongs to which motif?",["The politics of pack animals","The senses of a dog","Death","Human attitudes toward pets"],0,"Dominant vs submissive. Who leads the pack and who obeys."),
+L("dogs","Who's who","Four dogs to know",`<ul><li><b>Atticus</b> · wants the pack to go back to dog ways</li><li><b>Majnoun</b> · goes to live with Nira and Miguel</li><li><b>Prince</b> · makes poems</li><li><b>Benjy</b> · learns to live among humans</li></ul>`,"Track each one through your teacher's chapter questions."),
+Q("dogs","Who's who","Which dog believes the pack should give up their new minds and act like dogs again?",["Atticus","Prince","Majnoun","Benjy"],0,"That's chapter 1's big split: Atticus vs Majnoun."),
+Q("dogs","Who's who","Which dog makes poetry?",["Prince","Atticus","Benjy","Majnoun"],0,"Chapter 5 asks how his poetry, and his story, settle the bet."),
+Q("dogs","Who's who","Which dog comes to live with Nira and Miguel?",["Majnoun","Atticus","Prince","Benjy"],0,"Chapters 2 and 4 follow that relationship."),
+L("dogs","Wrap-up","Done. Close it.",`<p>The book ends on two big questions:</p><ul><li>Is a human mind a <b>blessing, a curse, or both</b>?</li><li>What is Alexis saying about <b>happiness</b>?</li></ul><p><b>Notebook, 1 minute:</b> write your answer to one of them, plus one moment from the book that backs it up.</p>`,0)
+/* Nov 29: Your teacher's reading chunks (Nov 26), appended as dogs-317..318. */
+,L("dogs","Reading plan","Five reading chunks",`<ol><li><b>A Wager</b> · p. 19–47</li><li><b>Majnoun and Benjy</b> · p. 49–100</li><li><b>Atticus's Last Wish</b> · p. 101–130</li><li><b>Majnoun's End</b> · p. 131–162</li><li><b>Two Gifts</b> · p. 163–186</li></ol>`,"Chapter 2 is the longest, about 50 pages. Start it early."),
+Q("dogs","Reading plan","Which chapter is the longest chunk to read?",["Chapter 2: Majnoun and Benjy (p. 49–100)","Chapter 1: A Wager (p. 19–47)","Chapter 3: Atticus's Last Wish (p. 101–130)","Chapter 5: Two Gifts (p. 163–186)"],0,"About 50 pages, so give it two or three nights.")
 ];
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
 
@@ -663,6 +696,8 @@ try{if(!localStorage.getItem(KEY+".wu1")){first="writeup";localStorage.setItem(K
 try{if(!localStorage.getItem(KEY+".u3")){first="essay";localStorage.setItem(KEY+".u3","1")}}catch(e){first="essay"}
 /* Same for the Nov 21 batch: open Your No Fear book once. */
 try{if(!localStorage.getItem(KEY+".nf1")){first="book";localStorage.setItem(KEY+".nf1","1")}}catch(e){first="book"}
+/* Same for the Nov 29 batch: open Fifteen Dogs once. */
+try{if(!localStorage.getItem(KEY+".fd1")){first="dogs";localStorage.setItem(KEY+".fd1","1")}}catch(e){first="dogs"}
 const h=location.hash.slice(1);if(DECKS[h])first=h;
 window.addEventListener("hashchange",()=>{const d=location.hash.slice(1);if(DECKS[d]&&d!==cur)start(d)});
 start(first);

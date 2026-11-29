@@ -1,4 +1,12 @@
 kind,app,key,group,label
+guide,fifteen-dogs,book,Fifteen Dogs guide,The book
+guide,fifteen-dogs,gods,Fifteen Dogs guide,The gods' bet
+guide,fifteen-dogs,babel,Fifteen Dogs guide,Babel
+guide,fifteen-dogs,toronto,Fifteen Dogs guide,Toronto
+guide,fifteen-dogs,themes,Fifteen Dogs guide,Themes
+guide,fifteen-dogs,motifs,Fifteen Dogs guide,Motifs
+guide,fifteen-dogs,chapters,Fifteen Dogs guide,Chapter by chapter
+guide,fifteen-dogs,next,Fifteen Dogs guide,Answer a question
 guide,essay,shape,Essay Kit,Shape
 guide,essay,thesis,Essay Kit,Thesis
 guide,essay,pqe,Essay Kit,PQE
@@ -14,6 +22,7 @@ guide,macbeth,scenes,Macbeth guide,Key scenes
 guide,macbeth,passage,Macbeth guide,Passage analysis
 guide,macbeth,devices,Macbeth guide,Devices
 guide,macbeth,next,Macbeth guide,Wrap-up
+deck,swipe,dogs,Swipe decks,Fifteen Dogs
 deck,swipe,book,Swipe decks,Your No Fear book
 deck,swipe,essay,Swipe decks,Essay kit
 deck,swipe,macbeth,Swipe decks,Macbeth

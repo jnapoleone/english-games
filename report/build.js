@@ -20,7 +20,7 @@ const obSrc=ob.slice(ob.indexOf("const STAGES"),ob.indexOf("];",ob.indexOf("cons
 const STAGES=new Function(obSrc+";return STAGES")();
 
 /* Guides, newest first */
-const GUIDES=[["essay","Essay Kit"],["macbeth","Macbeth guide"],["tpcastt","Break a Poem"],["poetry","Poetry Starter"],["study-guide","Unit 1 Survival Guide"]];
+const GUIDES=[["fifteen-dogs","Fifteen Dogs guide"],["essay","Essay Kit"],["macbeth","Macbeth guide"],["tpcastt","Break a Poem"],["poetry","Poetry Starter"],["study-guide","Unit 1 Survival Guide"]];
 const map=[["kind","app","key","group","label"]];
 const guideRows=g=>{
   const h=read(g[0]+"/index.html");
@@ -29,9 +29,9 @@ const guideRows=g=>{
 };
 /* Interleave: each unit's guides, then that unit's decks. */
 const deckRow=k=>map.push(["deck","swipe",k,"Swipe decks",DECKS[k].name]);
-guideRows(GUIDES[0]);guideRows(GUIDES[1]);
+guideRows(GUIDES[0]);guideRows(GUIDES[1]);guideRows(GUIDES[2]);
 Object.keys(DECKS).forEach(deckRow);   /* DECKS is already newest first */
-guideRows(GUIDES[2]);guideRows(GUIDES[3]);guideRows(GUIDES[4]);
+guideRows(GUIDES[3]);guideRows(GUIDES[4]);guideRows(GUIDES[5]);
 STAGES.forEach(s=>map.push(["stage","fiction-obby",s.id,"Fiction Obby",s.name]));
 fs.writeFileSync(path.join(__dirname,"map.csv"),csv(map));
 

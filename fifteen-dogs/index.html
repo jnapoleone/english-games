@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fifteen Dogs</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0f12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0f12'/%3E%3Cpath d='M18 18h28M18 28h18M18 38h24M18 48h12' stroke='%23d4ff3a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Same dark palette and type as English Swipe, laid out as one reading column with a sticky progress bar. */
+:root{
+  --bg:#0e0f12; --card:#17191e; --card2:#1f2229; --line:#2b2f38; --text:#f2f3f5; --dim:#9aa1ad; --faint:#6b7280;
+  --accent:#d4ff3a; --good:#4ade80; --warn:#ff9f43;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--accent)}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 60px}
+
+.top{position:sticky;top:0;z-index:10;background:linear-gradient(var(--bg) 75%,rgba(14,15,18,0));padding:calc(env(safe-area-inset-top,0px) + 10px) 0 12px}
+.top .in{max-width:600px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:10px}
+.home{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--dim);border:1px solid var(--line)}
+.top b{flex:1;font-family:var(--display);font-size:16px}
+.top span{font-family:var(--display);font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.meter{max-width:568px;margin:8px auto 0;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.chips{display:flex;gap:6px;overflow-x:auto;max-width:600px;margin:10px auto 0;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:13px;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.chips a.done{color:#111;background:var(--good);border-color:var(--good)}
+
+header{padding:18px 0 4px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1;margin:8px 0 14px;letter-spacing:-.02em}
+.lede{color:#d6d9df;margin:0 0 10px}
+
+section{margin-top:40px;scroll-margin-top:110px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.num{font-family:var(--display);font-weight:700;font-size:15px;color:var(--accent);flex:none;width:28px}
+h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2 small{display:block;font-family:var(--body);font-weight:500;font-size:14px;color:var(--dim);margin-top:5px;letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.card h3{font-family:var(--display);font-size:17px;margin:0 0 8px}
+.card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
+.card ul,.card ol{margin:0 0 10px;padding-left:22px}.card li{margin-bottom:7px}
+.card li:last-child{margin-bottom:0}
+em.k{font-style:normal;color:var(--accent)}
+.ex{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px;color:#d6d9df}
+.ex b.l{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pair div{background:var(--card2);border-radius:12px;padding:12px;font-size:15px}
+.pair b{display:block;font-family:var(--display);font-size:15px;margin-bottom:2px}
+.plus{color:var(--good)}.minus{color:#ff8a8a}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:12px!important}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:8px;background:var(--card2);border:1px solid var(--line);
+  display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px;color:var(--accent)}
+.you{border-color:var(--warn)}
+.you .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.done-btn{display:block;width:100%;margin-top:4px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.done-btn[aria-pressed="true"]{background:rgba(74,222,128,.14);border-color:var(--good);color:var(--good)}
+.done-btn:focus-visible,.go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.go{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:14px;border-radius:14px;background:var(--accent);color:#111;font-weight:600}
+.small{font-size:14px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="in">
+    <a class="home" href="../" aria-label="Back to all games"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></a>
+    <b>Fifteen Dogs</b><span id="ml">0/8</span>
+  </div>
+  <div class="meter"><i id="mi"></i></div>
+  <nav class="chips" aria-label="Sections"><a href="#book" data-k="book">The book</a><a href="#gods" data-k="gods">The gods' bet</a><a href="#babel" data-k="babel">Babel</a><a href="#toronto" data-k="toronto">Toronto</a><a href="#themes" data-k="themes">Themes</a><a href="#motifs" data-k="motifs">Motifs</a><a href="#chapters" data-k="chapters">Chapter by chapter</a><a href="#next" data-k="next">Answer a question</a></nav>
+</div>
+
+<main class="wrap">
+<header>
+  <div class="eyebrow">Novel study · Fifteen Dogs · Nov 26</div>
+  <h1>Fifteen Dogs</h1>
+  <p class="lede">Two Greek gods walk into a Toronto bar and make a bet. To settle it, they give fifteen dogs human minds. This guide covers your teacher's "Important Figures and Concepts" handout and the questions to track in each chapter. About 8 minutes.</p>
+  <p class="small">Tap "Got it" at the end of each section. It saves on this phone.</p>
+</header>
+
+<section id="book">
+  <div class="sh"><span class="num">01</span><h2>The book<small>An allegory with dogs</small></h2></div>
+  <div class="card">
+    <p><b>Fifteen Dogs</b> is a novel by <b>André Alexis</b>, a Toronto writer. It came out in 2015 and won the Giller Prize, one of Canada's biggest book awards.</p>
+    <p>On the surface it's about dogs. Underneath, it's about <em class="k">people</em>: what our minds, our words and our groups do to us.</p>
+  </div>
+  <div class="card">
+    <h3>Allegory</h3>
+    <p>An <em class="k">allegory</em> is an <b>extended metaphor</b>, often taken from history or classical myth, that makes a point about the human condition.</p>
+    <ul>
+      <li>Fables and fairy tales are allegories that teach a lesson.</li>
+      <li>George Orwell's <i>Animal Farm</i> is a political one: the farm animals stand for the Russian Revolution.</li>
+      <li>In <i>Fifteen Dogs</i>, Alexis gives dogs human consciousness so he can comment on people.</li>
+    </ul>
+    <div class="ex"><b class="l">Word to know</b>The book's subtitle is "An Apologue." An apologue is a short moral story, like a fable. The handout lists it alongside fables and fairy tales.</div>
+  </div>
+  <button class="done-btn" data-k="book" aria-pressed="false">Got it</button>
+</section>
+
+<section id="gods">
+  <div class="sh"><span class="num">02</span><h2>The gods' bet<small>Apollo, Hermes and Zeus</small></h2></div>
+  <div class="card">
+    <p>The dogs get human minds because of a <em class="k">wager</em> between two Greek gods, Apollo and Hermes. They're drinking in a Toronto tavern and arguing about humans.</p>
+    <ul>
+      <li><b>Apollo</b> thinks human consciousness is <b>nothing special</b>. He bets that animals with human minds would be even unhappier than people.</li>
+      <li><b>Hermes</b> takes the bet. He wins if <b>at least one</b> of the dogs is happy at the end of its life.</li>
+    </ul>
+    <p>Watch for this: the gods in the book are <em class="k">detached</em>. They treat the dogs' lives as a game, the way Greek gods treat humans in the old myths.</p>
+  </div>
+  <div class="card">
+    <h3>The two gods side by side</h3>
+    <div class="pair">
+      <div><b>Apollo</b>God of light, poetry, healing, prophecy and knowledge. Vain, beautiful, "perfect." Carries a lyre and wears a laurel crown. Son of Zeus and Leto.</div>
+      <div><b>Hermes</b>Messenger of the gods, and a trickster: he stole Apollo's cattle the day he was born. In some myths he <em class="k">invented speech</em>. Winged sandals. Son of Zeus and Maia.</div>
+    </div>
+    <div class="ex"><b class="l">Worth noticing</b>Hermes is the god some myths say gave us speech, and he's the one betting that minds and language can lead to a happy life.</div>
+  </div>
+  <div class="card">
+    <h3>Deus ex machina</h3>
+    <p>Latin for <em class="k">"god from the machine."</em> In ancient Greek plays, a god was lowered onto the stage by a crane to sort out the plot.</p>
+    <ul>
+      <li><b>Today it means</b> a problem that seems impossible gets solved by something or someone that appears from nowhere.</li>
+      <li><b>In the book:</b> Apollo and Hermes both meddle in the dogs' lives to tip the bet their way. Then <b>Zeus</b>, king of the gods, scolds both his sons for meddling, and then steps in himself.</li>
+    </ul>
+  </div>
+  <button class="done-btn" data-k="gods" aria-pressed="false">Got it</button>
+</section>
+
+<section id="babel">
+  <div class="sh"><span class="num">03</span><h2>The Tower of Babel<small>Another story about where language came from</small></h2></div>
+  <div class="card">
+    <p>In the Bible (Genesis 11:1–9), people try to build a tower tall enough to reach heaven: the <em class="k">Tower of Babel</em>. God sees it as sinful pride. He gives them different languages so they can't understand each other, and the tower is never finished.</p>
+    <p>Why it's on the handout: it's an allegory about language, like <i>Fifteen Dogs</i>. In both stories, a higher power hands out language, and language ends up <b>dividing</b> people as much as it connects them.</p>
+  </div>
+  <div class="card you">
+    <span class="tag">Track it</span>
+    <p>As you read, note each moment where words split the dogs up, or keep a dog and a human apart. That's your evidence for the language theme.</p>
+  </div>
+  <button class="done-btn" data-k="babel" aria-pressed="false">Got it</button>
+</section>
+
+<section id="toronto">
+  <div class="sh"><span class="num">04</span><h2>Toronto<small>The setting</small></h2></div>
+  <div class="card">
+    <p>The book is set in <em class="k">Toronto</em>, mostly around <b>High Park</b> and <b>the Beaches</b>. Both have lots of green space, where the dogs can live without many humans or ordinary dogs around.</p>
+    <p>There's a map of both areas near the start of the novel. Use it when the dogs move around the city.</p>
+  </div>
+  <button class="done-btn" data-k="toronto" aria-pressed="false">Got it</button>
+</section>
+
+<section id="themes">
+  <div class="sh"><span class="num">05</span><h2>Three topics to turn into themes<small>Your main task</small></h2></div>
+  <div class="card">
+    <p>Your teacher names three topics. Your job is to show how Alexis <b>develops each topic into a theme</b>, using evidence from the novel.</p>
+    <ol class="steps">
+      <li><b>The efficacy of human consciousness.</b> "Efficacy" means how well something works. Is a human mind actually good for you?</li>
+      <li><b>The limitations of language as a form of communication.</b> What can words do, and what can't they do?</li>
+      <li><b>The tribalism of religion and tradition.</b> How do groups use rules and "the way we've always done it" to decide who belongs?</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Topic vs theme</h3>
+    <div class="pair">
+      <div><b>Topic</b>A word or phrase. "Language."</div>
+      <div><b>Theme</b>A full sentence about the topic that you can argue. "Language can bring two minds together, but it can never fully say what one feels."</div>
+    </div>
+    <div class="ex"><b class="l">Rule of thumb</b>A theme is a claim, not a single word. Build your own from what happens in the book. The sentence above only shows the shape.</div>
+  </div>
+  <div class="card">
+    <h3>Dog rules in a human mind</h3>
+    <p>Watch how the dogs mix <em class="k">dog instincts</em> with their new human thinking: smell, rank and the pack on one side; words, ideas and poems on the other. The handout quotes Trevor Noah, who describes this as trying to speak a new language "with the rules of theirs."</p>
+  </div>
+  <button class="done-btn" data-k="themes" aria-pressed="false">Got it</button>
+</section>
+
+<section id="motifs">
+  <div class="sh"><span class="num">06</span><h2>Four motifs<small>Things that keep coming back</small></h2></div>
+  <div class="card">
+    <p>A <em class="k">motif</em> is something that keeps coming back in a story and carries extra meaning or emotional weight. Watch for these four:</p>
+    <ul>
+      <li><b>Death.</b> The bet is decided by how the dogs die, so every death matters.</li>
+      <li><b>The senses of a dog.</b> Smell, sound and taste, and what happens to them when a dog starts thinking in words.</li>
+      <li><b>Pack politics.</b> Alpha (dominant) vs beta (submissive). Who leads, who obeys, and what it costs.</li>
+      <li><b>How humans treat pets and animals.</b> Kind, cruel, owning, ignoring.</li>
+    </ul>
+  </div>
+  <div class="card you">
+    <span class="tag">Quick habit</span>
+    <p>Keep four sticky-note colours, one per motif. Flag a page each time one shows up. Your essay evidence will be waiting for you.</p>
+  </div>
+  <button class="done-btn" data-k="motifs" aria-pressed="false">Got it</button>
+</section>
+
+<section id="chapters">
+  <div class="sh"><span class="num">07</span><h2>Chapter by chapter<small>What to track while you read</small></h2></div>
+  <p class="small" style="margin:0 0 12px">Your teacher's reading chunks (Nov 26), with what his chapter questions ask you to track. Read the chunk, then answer the questions with page numbers. Five chunks, about 170 pages in all.</p>
+  <div class="card">
+    <h3>1 · A Wager <span class="small" style="font-weight:500">· p. 19–47</span></h3>
+    <ul>
+      <li>What Apollo and Hermes each believe about humans, and how the bet will be decided</li>
+      <li>The dogs' first reactions to their new minds: what do they try first?</li>
+      <li><b>Atticus vs Majnoun:</b> what each thinks the dogs should do with their intelligence</li>
+      <li>Why Atticus wants the dogs to go back to acting like dogs, and why his followers turn on other dogs</li>
+      <li>How the deaths of Athena and Bella affect the bet, and why Hermes steps in to save Prince</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>2 · Majnoun and Benjy <span class="small" style="font-weight:500">· p. 49–100</span></h3>
+    <ul>
+      <li>How Majnoun ends up living with <b>Nira and Miguel</b></li>
+      <li>Nira's reaction when she finds out Majnoun understands and can speak</li>
+      <li>How human relationships differ from dog relationships, as Majnoun sees them</li>
+      <li>What Benjy tells Majnoun about the pack, and how Benjy lives among humans</li>
+      <li>How language both <b>connects and separates</b> Majnoun from people</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>3 · Atticus's Last Wish <span class="small" style="font-weight:500">· p. 101–130</span></h3>
+    <ul>
+      <li>How Atticus keeps control: the <b>four rules</b> of his pack, and the role fear plays</li>
+      <li>What Atticus regrets, and how his idea of leading differs from Majnoun's</li>
+      <li>Why <b>Zeus</b> takes an interest in Atticus, and what that says about power</li>
+      <li>The big question: is Atticus doing what's best for the pack, or does he just want control?</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>4 · Majnoun's End <span class="small" style="font-weight:500">· p. 131–162</span></h3>
+    <ul>
+      <li>How much time has passed, and how many of the fifteen are left</li>
+      <li>How Majnoun's life with Nira and Miguel changes over the years</li>
+      <li>Majnoun's idea of <b>loyalty</b>: what it makes him do, and whether it makes him happy</li>
+      <li>How Hermes tries to help him understand love and suffering</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>5 · Two Gifts <span class="small" style="font-weight:500">· p. 163–186</span></h3>
+    <ul>
+      <li><b>Prince</b>: his life after Atticus's pack, and his <b>poetry</b></li>
+      <li>Who <b>Kim</b> is, and why that relationship matters</li>
+      <li>What the "two gifts" in the title are</li>
+      <li>How Prince's story settles the bet between Apollo and Hermes</li>
+    </ul>
+  </div>
+  <div class="card you">
+    <span class="tag">The final two questions</span>
+    <ul>
+      <li>Does the book show human intelligence as a <b>blessing, a curse, or both</b>?</li>
+      <li>What does Alexis want us to understand about <b>happiness</b>?</li>
+    </ul>
+    <p>There's no single right answer to either. A strong answer picks a side and backs it up with two or three moments from the book.</p>
+  </div>
+  <button class="done-btn" data-k="chapters" aria-pressed="false">Got it</button>
+</section>
+
+<section id="next">
+  <div class="sh"><span class="num">08</span><h2>Answer a chapter question<small>Same moves as PQE</small></h2></div>
+  <div class="card">
+    <ol class="steps">
+      <li><b>Answer it in one sentence.</b> Use the question's own words.</li>
+      <li><b>Prove it.</b> Give a moment or a short quote, with the page number.</li>
+      <li><b>Explain it.</b> How does that moment show your answer?</li>
+      <li><b>Link it</b> (for the big "why" questions) to one of the three topics or a motif.</li>
+    </ol>
+    <div class="ex"><b class="l">Fill-in frame</b>[Character] [does/believes] ___ because ___. For example, on page __, ___. This shows ___, which connects to the theme of ___.</div>
+  </div>
+  <div class="card">
+    <h3>Ask your teacher</h3>
+    <ul>
+      <li>"Do you want full sentences for every chapter question, or point form?"</li>
+      <li>"Which of the three topics will the final task ask about?"</li>
+      <li>"When is each chapter due?"</li>
+    </ul>
+  </div>
+  <button class="done-btn" data-k="next" aria-pressed="false">Got it</button>
+  <a class="go" href="../swipe/#dogs">Now swipe it: Fifteen Dogs</a>
+  <a class="go" href="../essay/" style="background:none;border:1px solid var(--line);color:var(--text)">Back to: Essay Kit</a>
+</section>
+
+</main>
+
+<script src="../sync.js"></script>
+<script>
+const KEY="unit4Dogs.v1",keys=["book","gods","babel","toronto","themes","motifs","chapters","next"];
+let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function paint(){
+  const n=keys.filter(k=>done[k]).length;
+  document.getElementById("ml").textContent=`${n}/${keys.length}`;
+  document.getElementById("mi").style.width=(n/keys.length*100)+"%";
+  document.querySelectorAll(".done-btn").forEach(b=>{const on=!!done[b.dataset.k];b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Got it":"Got it"});
+  document.querySelectorAll(".chips a").forEach(a=>a.classList.toggle("done",!!done[a.dataset.k]));
+}
+document.querySelectorAll(".done-btn").forEach(b=>b.addEventListener("click",()=>{
+  done[b.dataset.k]=!done[b.dataset.k];try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}window.Sync&&Sync.log("read",b.dataset.k,done[b.dataset.k]?"done":"undone");paint();
+  if(done[b.dataset.k]){const i=keys.indexOf(b.dataset.k);if(i<keys.length-1)document.getElementById(keys[i+1]).scrollIntoView()}
+}));
+paint();
+</script>
+</body>
+</html>
