@@ -20,18 +20,18 @@ const obSrc=ob.slice(ob.indexOf("const STAGES"),ob.indexOf("];",ob.indexOf("cons
 const STAGES=new Function(obSrc+";return STAGES")();
 
 /* Guides, newest first */
-const GUIDES=[["fifteen-dogs","Fifteen Dogs guide"],["essay","Essay Kit"],["macbeth","Macbeth guide"],["tpcastt","Break a Poem"],["poetry","Poetry Starter"],["study-guide","Unit 1 Survival Guide"]];
+const GUIDES=[["exam","Exam Review"],["fifteen-dogs","Fifteen Dogs guide"],["essay","Essay Kit"],["macbeth","Macbeth guide"],["tpcastt","Break a Poem"],["poetry","Poetry Starter"],["study-guide","Unit 1 Survival Guide"]];
 const map=[["kind","app","key","group","label"]];
 const guideRows=g=>{
   const h=read(g[0]+"/index.html");
   const keys=JSON.parse(h.match(/keys\s*=\s*(\[[^\]]*\])/)[1]);
   keys.forEach(k=>{const m=h.match(new RegExp('<a href="#'+k+'" data-k="'+k+'">([^<]*)</a>'));let lab=m?strip(m[1]):k;if(g[0]==="study-guide"&&lab===lab.toUpperCase())lab=lab.replace(/^\d+\s*/,"").toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());lab=lab.replace(/\bPov\b/,"POV");map.push(["guide",g[0],k,g[1],lab])});
 };
-/* Interleave: each unit's guides, then that unit's decks. */
+/* Interleave: the exam review, each unit's guides, then that unit's decks. */
 const deckRow=k=>map.push(["deck","swipe",k,"Swipe decks",DECKS[k].name]);
-guideRows(GUIDES[0]);guideRows(GUIDES[1]);guideRows(GUIDES[2]);
+guideRows(GUIDES[0]);guideRows(GUIDES[1]);guideRows(GUIDES[2]);guideRows(GUIDES[3]);
 Object.keys(DECKS).forEach(deckRow);   /* DECKS is already newest first */
-guideRows(GUIDES[3]);guideRows(GUIDES[4]);guideRows(GUIDES[5]);
+guideRows(GUIDES[4]);guideRows(GUIDES[5]);guideRows(GUIDES[6]);
 STAGES.forEach(s=>map.push(["stage","fiction-obby",s.id,"Fiction Obby",s.name]));
 fs.writeFileSync(path.join(__dirname,"map.csv"),csv(map));
 

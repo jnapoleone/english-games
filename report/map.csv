@@ -1,4 +1,12 @@
 kind,app,key,group,label
+guide,exam,plan,Exam Review,The plan
+guide,exam,unit1,Exam Review,Unit 1
+guide,exam,unit2,Exam Review,Unit 2
+guide,exam,unit3,Exam Review,Unit 3
+guide,exam,unit4,Exam Review,Unit 4
+guide,exam,write,Exam Review,Writing it
+guide,exam,day,Exam Review,Exam day
+guide,exam,ask,Exam Review,Ask your teacher
 guide,fifteen-dogs,book,Fifteen Dogs guide,The book
 guide,fifteen-dogs,gods,Fifteen Dogs guide,The gods' bet
 guide,fifteen-dogs,babel,Fifteen Dogs guide,Babel
@@ -22,6 +30,7 @@ guide,macbeth,scenes,Macbeth guide,Key scenes
 guide,macbeth,passage,Macbeth guide,Passage analysis
 guide,macbeth,devices,Macbeth guide,Devices
 guide,macbeth,next,Macbeth guide,Wrap-up
+deck,swipe,exam,Swipe decks,Exam mix
 deck,swipe,dogs,Swipe decks,Fifteen Dogs
 deck,swipe,book,Swipe decks,Your No Fear book
 deck,swipe,essay,Swipe decks,Essay kit

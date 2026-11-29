@@ -12,7 +12,7 @@ A static, phone-first study site for one high-school English student: course gui
 ## Layout
 
 - `index.html`: home page. It links every app and shows each app's progress read straight from that app's localStorage key. **The totals are hardcoded** (`/7 LEVELS DONE`, `/13 DECKS DONE`, `/8 SECTIONS READ`, …). Update them when you add sections or decks.
-- Guides (one HTML page each, made of sections with a "done" toggle): `study-guide/` (Unit 1), `poetry/` and `tpcastt/` (Unit 2), `macbeth/` and `essay/` (Unit 3), `fifteen-dogs/` (Unit 4 novel study).
+- Guides (one HTML page each, made of sections with a "done" toggle): `study-guide/` (Unit 1), `poetry/` and `tpcastt/` (Unit 2), `macbeth/` and `essay/` (Unit 3), `fifteen-dogs/` (Unit 4 novel study). `exam/` is the cumulative exam review (exams Dec 14–17); its `ENGLISH` constant holds the exam date once it's announced.
 - `swipe/`: English Swipe, a card deck reviewer (learn cards plus multiple-choice check cards) that covers every unit.
 - `fiction-obby/`: an obstacle-course quiz game for Unit 1 with `STAGES`, each holding questions that have fixed string ids.
 - `sync.js` + `sync/Code.gs`: progress sync to a private Google Sheet (see below).
@@ -24,11 +24,12 @@ A static, phone-first study site for one high-school English student: course gui
 
 **Swipe card ids are positional.** `CARDS.forEach((c,i)=>c.id=c.deck+"-"+i)`, so an id is the deck plus the card's index in the whole `CARDS` array. Synced results and `report/cards.csv` key on these ids. **Always append new cards at the end of `CARDS`** and never insert, reorder or delete earlier cards, or every later id shifts. Commit messages record the new range (e.g. "appended as book-274..288").
 - `L(deck,topic,h,b,ex,test)` makes a learn card and `Q(deck,topic,q,opts,a,why,test)` makes a check card (`a` is the index of the correct option). `T` marks a card as "on the test".
+- The `exam` deck (Exam mix) is special: `examRun()` adds `EXAM_EXTRA` random check cards from every other deck, missed ones first, to its own cards. Those cards log under their own ids.
 - `DECKS` is ordered newest first; `build.js` relies on that order. Set `isNew:true` on a new deck. The startup block near the end of `swipe/index.html` uses one-time localStorage flags (`.u2`, `.u3`, `.nf1`, …) to open a newly added deck once. Add a new flag in the same way when a deck should open first.
 - `build.js` extracts `DECKS`/`CARDS` by slicing the source text from `const DECKS=` to `CARDS.forEach`, and Obby's `STAGES` from `const STAGES` to the next `];`, then evaluates the slice. Keep those markers intact and keep that code self-contained.
 - Map ordering in `build.js` interleaves units: Unit 3 guides, then all Swipe decks, then Unit 2 and Unit 1 guides, then Obby stages. When a new guide is added, add it to `GUIDES` and to that interleave.
 
-**localStorage keys are permanent.** `unit1Guide.v1`, `unit2Guide.v1`, `unit2Guide2.v1` (tpcastt), `unit3Guide.v1` (macbeth), `unit3Essay.v1`, `unit4Dogs.v1` (fifteen-dogs), `englishSwipe.v1`, `fictionObby.v1`. `sync.js`'s backfill and the home page both read them. Renaming one loses the student's saved progress.
+**localStorage keys are permanent.** `unit1Guide.v1`, `unit2Guide.v1`, `unit2Guide2.v1` (tpcastt), `unit3Guide.v1` (macbeth), `unit3Essay.v1`, `unit4Dogs.v1` (fifteen-dogs), `englishExam.v1` (exam), `englishSwipe.v1`, `fictionObby.v1`. `sync.js`'s backfill and the home page both read them. Renaming one loses the student's saved progress.
 
 ## Visual style ("Night library")
 

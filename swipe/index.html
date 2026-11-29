@@ -124,6 +124,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
    Definitions follow your teacher's class notes. Examples come from films, games and books outside the course
    wherever a course text would hand over a homework answer (Necklace sheet, Symbolism of Desire chart, Ithaka sheet). */
 const DECKS={
+  exam:{name:"Exam mix",sub:"Exams Dec 14–17: questions from every unit, missed ones first. Different every run",isNew:true},
   dogs:{name:"Fifteen Dogs",sub:"Novel study: allegory, the gods' bet, Babel, themes, motifs and who's who",isNew:true},
   book:{name:"Your No Fear book",sub:"Unit 3: which page to quote, line numbers, Works Cited, the peer checklist",isNew:true},
   essay:{name:"Essay kit",sub:"Unit 3: thesis, PQE, embedding quotes, intro and conclusion",isNew:true},
@@ -530,6 +531,20 @@ L("dogs","Wrap-up","Done. Close it.",`<p>The book ends on two big questions:</p>
 /* Nov 29: Your teacher's reading chunks (Nov 26), appended as dogs-317..318. */
 ,L("dogs","Reading plan","Five reading chunks",`<ol><li><b>A Wager</b> · p. 19–47</li><li><b>Majnoun and Benjy</b> · p. 49–100</li><li><b>Atticus's Last Wish</b> · p. 101–130</li><li><b>Majnoun's End</b> · p. 131–162</li><li><b>Two Gifts</b> · p. 163–186</li></ol>`,"Chapter 2 is the longest, about 50 pages. Start it early."),
 Q("dogs","Reading plan","Which chapter is the longest chunk to read?",["Chapter 2: Majnoun and Benjy (p. 49–100)","Chapter 1: A Wager (p. 19–47)","Chapter 3: Atticus's Last Wish (p. 101–130)","Chapter 5: Two Gifts (p. 163–186)"],0,"About 50 pages, so give it two or three nights.")
+/* Nov 29: exam review (exams Dec 14-17), cross-unit questions appended as exam-319..331. The run adds 20 more from every other deck. */
+,L("exam","Start here","Every unit, one deck",`<p>Exam review. Every run is different: <em class="k">12 questions that connect the units</em>, plus 20 pulled from every other deck.</p><p>Questions you've missed before come up first.</p><p>Do one run a day until the exam and try to beat your last score.</p>`,0)
+,Q("exam","Irony","\"Lather and Nothing Else\" and \"The Necklace\" both end with a twist you don't see coming. What device is that?",["Situational irony","Foreshadowing","Allusion","Personification"],0,"The outcome is the opposite of what you expect: Torres knew all along, and the necklace was fake.")
+,Q("exam","Symbolism","The jade peony, Grandmama's wind chime and the albatross in The Rime all work as...",["Symbols","Similes","Settings","Narrators"],0,"Each is an object that stands for a bigger idea.")
+,Q("exam","Conflict","In Act 1, Scene 7, Macbeth argues with himself about killing Duncan. Which Unit 1 conflict is that?",["Character vs Self","Character vs Society","Character vs Environment","Character vs Character"],0,"He's fighting his own conscience. Right and wrong, inside one person.")
+,Q("exam","Allusion","Fifteen Dogs opens with Apollo and Hermes, gods from Greek myth. A reference to a well-known figure from another story is called...",["An allusion","A paraphrase","An inference","Alliteration"],0,"Same gods you met in September, borrowed by a Toronto novel.")
+,Q("exam","Allegory","Fifteen Dogs and the Tower of Babel are both allegories. What's an allegory?",["An extended metaphor that makes a point about people","A poem split into seven parts","A story told in the first person","A twist at the end of a story"],0,"Dogs, or a tower, stand in for something true about humans.")
+,Q("exam","Theme","Which one is a theme statement?",["Ambition can destroy the person who can't control it.","Ambition.","Macbeth is very ambitious.","Never be ambitious."],0,"A full sentence about life, with no character names and no \"should\" order. One word is only a topic.")
+,Q("exam","Tone & mood","\"The Hollow Men\" sounds empty and hopeless. Reading it makes you uneasy. Which one is the tone?",["The speaker's hopelessness","Your unease","Both","Neither"],0,"Tone is the speaker's feeling. Mood is yours.")
+,Q("exam","The frame","The Rime is a story inside a story: the Mariner tells his tale to a wedding guest. What's that called?",["A frame story","A soliloquy","A shift","In medias res"],0,"The wedding guest is the frame. The voyage is the story inside.")
+,Q("exam","Passage analysis","The exam gives you a Macbeth passage. Which step of the passage analysis is worth the most?",["Motifs and themes (4 of 10)","Speaker and listener","Context","Summary"],0,"Step 5 is worth as much as steps 1, 2 and 3 together. Don't spend all your time on the summary.")
+,Q("exam","PQE","In a PQE paragraph, what comes right after the quote?",["Explain how the quote proves your point","A second quote","The thesis again","A new point"],0,"Point, Quote, Explain. The explaining is where you show your thinking.")
+,Q("exam","Self-restraint","Odysseus has himself tied to the mast so he can hear the Sirens without steering toward them. Macbeth can't hold himself back at all. Which Odyssey theme links them?",["Self-restraint","Xenia","Disguise","Revenge"],0,"Odysseus keeps his feelings separate from his actions. Macbeth doesn't.")
+,Q("exam","Connotation","A poem you've never seen calls the sea \"hungry.\" Which TP-CASTT step looks at words like that?",["Connotation","Paraphrase","Title","Shifts"],0,"Paraphrase stays literal. Connotation is where figurative words and their feelings go.")
 ];
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
 
@@ -550,7 +565,20 @@ function buildRun(deck){
     const ids=Object.keys(S.miss).filter(id=>S.miss[id]>0);
     return shuffle(CARDS.filter(c=>ids.includes(c.id)));
   }
+  if(deck==="exam")return examRun();
   return CARDS.filter(c=>c.deck===deck);
+}
+/* Exam mix: the intro, then its own 12 checks shuffled in with 20 checks from the other decks.
+   At least one from each deck, missed ones first. Answers log under each card's own id. */
+const EXAM_EXTRA=20;
+function examRun(){
+  const own=CARDS.filter(c=>c.deck==="exam");
+  const pool=shuffle(CARDS.filter(c=>c.deck!=="exam"&&c.t==="check"));
+  const pick=[],seen=new Set();
+  pool.filter(c=>S.miss[c.id]>0).slice(0,8).forEach(c=>{pick.push(c);seen.add(c.deck)});
+  pool.forEach(c=>{if(pick.length<EXAM_EXTRA&&!seen.has(c.deck)&&!pick.includes(c)){pick.push(c);seen.add(c.deck)}});
+  pool.forEach(c=>{if(pick.length<EXAM_EXTRA&&!pick.includes(c))pick.push(c)});
+  return own.filter(c=>c.t==="learn").concat(shuffle(own.filter(c=>c.t==="check").concat(pick)));
 }
 function kick(c,extra){
   return `<div class="kick">${c.test?'<span class="t">On the test</span><span>·</span>':''}<span>${esc(c.topic)}</span>${extra||""}</div>`;
@@ -642,7 +670,7 @@ document.addEventListener("keydown",e=>{
 const sheet=document.getElementById("sheet");
 if(window.Sync&&Sync.on){const n=document.getElementById("syncnote");n.textContent=Sync.note;n.hidden=false}
 function openSheet(){
-  const counts=d=>CARDS.filter(c=>c.deck===d&&c.t==="check").length;
+  const counts=d=>CARDS.filter(c=>c.deck===d&&c.t==="check").length+(d==="exam"?EXAM_EXTRA:0);
   const left=Object.keys(S.miss).length;
   document.getElementById("decks").innerHTML=Object.entries(DECKS).map(([k,v])=>{
     const b=S.decks[k];return `<button class="deck${k===cur?" cur":""}" data-k="${k}"><div class="tx"><b>${esc(v.name)}${v.isNew&&!(b&&b.runs)?' <i class="new">New</i>':""}</b><span>${esc(v.sub)}</span></div><span class="sc">${b&&b.runs?`Best ${b.best}%`:`${counts(k)} checks`}</span></button>`}).join("")
@@ -698,6 +726,8 @@ try{if(!localStorage.getItem(KEY+".u3")){first="essay";localStorage.setItem(KEY+
 try{if(!localStorage.getItem(KEY+".nf1")){first="book";localStorage.setItem(KEY+".nf1","1")}}catch(e){first="book"}
 /* Same for the Nov 29 batch: open Fifteen Dogs once. */
 try{if(!localStorage.getItem(KEY+".fd1")){first="dogs";localStorage.setItem(KEY+".fd1","1")}}catch(e){first="dogs"}
+/* Same for the exam review (Nov 29): open Exam mix once. */
+try{if(!localStorage.getItem(KEY+".ex1")){first="exam";localStorage.setItem(KEY+".ex1","1")}}catch(e){first="exam"}
 const h=location.hash.slice(1);if(DECKS[h])first=h;
 window.addEventListener("hashchange",()=>{const d=location.hash.slice(1);if(DECKS[d]&&d!==cur)start(d)});
 start(first);
