@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Night library: one reading column (max 640px), a sticky progress bar and chips on top, then "levels":
-   each a stack of cards (rule, in-the-stories, watch-out, quick check) and a Done / Play row. Same palette as the other guides. */
+/* Night library: one reading column (max 640px), a sticky progress bar and chips on top, then sections:
+   each a stack of cards (rule, in-the-stories, watch-out, quick check) and a Done / Quiz row. Same palette as the other guides. */
 :root{
   --bg:#141a26; --card:#1b2232; --card2:#232c3f; --line:#2f3a4f; --text:#ece6d6; --dim:#a3abbb; --faint:#788197;
   --accent:#d4b46a; --good:#7cc79a; --bad:#e98878; --warn:#e7a35a;
@@ -100,11 +100,11 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
 </head>
 <body>
 
-<nav class="bar" aria-label="Guide levels">
+<nav class="bar" aria-label="Guide sections">
   <div class="in"><div class="meter" aria-hidden="true"><i id="meter"></i></div><span class="meter-l" id="meterl">0/7 DONE</span></div>
   <div class="chips">
     <a href="#stories" data-k="stories">STORIES</a><a href="#plot" data-k="plot">1 PLOT</a><a href="#character" data-k="character">2 CHARACTER</a>
-    <a href="#conflict" data-k="conflict">3 CONFLICT</a><a href="#pov" data-k="pov">4 POV</a><a href="#theme" data-k="theme">5 THEME</a><a href="#irony" data-k="irony">BOSS IRONY</a>
+    <a href="#conflict" data-k="conflict">3 CONFLICT</a><a href="#pov" data-k="pov">4 POV</a><a href="#theme" data-k="theme">5 THEME</a><a href="#irony" data-k="irony">6 IRONY</a>
   </div>
 </nav>
 
@@ -112,14 +112,14 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
 <header>
   <h1>Unit 1<br><i>Survival Guide</i></h1>
   <div class="lede">
-    <p><b>Missed class? Start here.</b> Everything Fiction Obby tests, in your teacher's own words, in 7 short levels. About 3 minutes each.</p>
-    <p>Do one level, tap <b>Done</b>, then play that stage in the game to lock it in.</p>
+    <p><b>Missed class? Start here.</b> Everything the Unit 1 Quiz covers, in your teacher's own words, in 7 short sections. About 3 minutes each.</p>
+    <p>Read one section, tap <b>Done</b>, then take that topic's quiz to check it stuck.</p>
   </div>
 </header>
 
 <!-- ===================== STORIES ===================== -->
 <section class="level" id="stories">
-  <div class="lvhead"><div class="block story">★</div><h2>The 3 Stories<small>The game uses these. Know what happens.</small></h2></div>
+  <div class="lvhead"><div class="block story">★</div><h2>The 3 Stories<small>The quiz uses these. Know what happens.</small></h2></div>
 
   <div class="card">
     <span class="tag story">STORY 1</span>
@@ -148,12 +148,12 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
     <p>Her treasure is a <b>jade peony</b> pendant from a pale juggler she loved when she was young. When she sees a white cat with pink eyes, she knows it's a sign she'll die soon. After she dies, her son raises the chime, and Sek-Lung finds the jade peony in his pocket.</p>
     <p><b>Big ideas:</b> symbols (wind chime, jade peony, white cat) and the clash between old-country ways and being “Canadian now.”</p>
   </div>
-  <div class="actions"><button class="done-btn" data-k="stories" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">PLAY</a></div>
+  <div class="actions"><button class="done-btn" data-k="stories" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">QUIZ</a></div>
 </section>
 
 <!-- ===================== PLOT & SETTING ===================== -->
 <section class="level" id="plot">
-  <div class="lvhead"><div class="block">1</div><h2>Plot &amp; Setting<small>Game: Stage 1</small></h2></div>
+  <div class="lvhead"><div class="block">1</div><h2>Plot &amp; Setting<small>Quiz topic 1</small></h2></div>
   <div class="card">
     <h3>The rule</h3>
     <div class="terms">
@@ -177,12 +177,12 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
   <div class="card warn"><h3>Watch out</h3><p>“In a city” or “long ago” is too vague. Always give place AND time.</p></div>
   <details><summary>What comes right after the rising action?</summary><div>The climax.</div></details>
   <details><summary>What two things make up setting?</summary><div>Place and time.</div></details>
-  <div class="actions"><button class="done-btn" data-k="plot" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">PLAY STAGE 1</a></div>
+  <div class="actions"><button class="done-btn" data-k="plot" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">QUIZ: TOPIC 1</a></div>
 </section>
 
 <!-- ===================== CHARACTER ===================== -->
 <section class="level" id="character">
-  <div class="lvhead"><div class="block">2</div><h2>Character Types<small>Game: Stage 2</small></h2></div>
+  <div class="lvhead"><div class="block">2</div><h2>Character Types<small>Quiz topic 2</small></h2></div>
   <div class="card">
     <h3>The rule: 3 pairs</h3>
     <div class="terms">
@@ -211,12 +211,12 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
   </div>
   <details><summary>A character who changes by the end is…</summary><div>Dynamic.</div></details>
   <details><summary>What's the difference between an antagonist and a protagonist?</summary><div>The protagonist is the main character. The antagonist opposes them and creates conflict.</div></details>
-  <div class="actions"><button class="done-btn" data-k="character" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">PLAY STAGE 2</a></div>
+  <div class="actions"><button class="done-btn" data-k="character" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">QUIZ: TOPIC 2</a></div>
 </section>
 
 <!-- ===================== CONFLICT ===================== -->
 <section class="level" id="conflict">
-  <div class="lvhead"><div class="block">3</div><h2>Conflict<small>Game: Stage 3 · Definitions are on the test</small></h2></div>
+  <div class="lvhead"><div class="block">3</div><h2>Conflict<small>Quiz topic 3 · Definitions are on the test</small></h2></div>
   <div class="card">
     <span class="tag test">ON THE TEST / EXAM</span>
     <h3>The rule</h3>
@@ -245,12 +245,12 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
   <details><summary>A hiker is trapped in a blizzard. Which conflict?</summary><div>Character vs. Environment.</div></details>
   <details><summary>Someone fights against their town's customs. Which conflict?</summary><div>Character vs. Society.</div></details>
   <details><summary>Can you name all 5 without looking?</summary><div>Character, Fate, Society, Self, Environment.</div></details>
-  <div class="actions"><button class="done-btn" data-k="conflict" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">PLAY STAGE 3</a></div>
+  <div class="actions"><button class="done-btn" data-k="conflict" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">QUIZ: TOPIC 3</a></div>
 </section>
 
 <!-- ===================== POV ===================== -->
 <section class="level" id="pov">
-  <div class="lvhead"><div class="block">4</div><h2>Point of View<small>Game: Stage 4</small></h2></div>
+  <div class="lvhead"><div class="block">4</div><h2>Point of View<small>Quiz topic 4</small></h2></div>
   <div class="card">
     <h3>The rule</h3>
     <p>POV = the angle the story is told from. <b>The narrator (the voice telling the story) is NOT the author!</b></p>
@@ -271,12 +271,12 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
   </div>
   <details><summary>Who wrote “Lather,” and who narrates it?</summary><div>Hernando Téllez wrote it. The barber narrates it.</div></details>
   <details><summary>A narrator who knows everyone's thoughts is…</summary><div>Third person omniscient.</div></details>
-  <div class="actions"><button class="done-btn" data-k="pov" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">PLAY STAGE 4</a></div>
+  <div class="actions"><button class="done-btn" data-k="pov" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">QUIZ: TOPIC 4</a></div>
 </section>
 
 <!-- ===================== THEME ===================== -->
 <section class="level" id="theme">
-  <div class="lvhead"><div class="block">5</div><h2>Theme<small>Game: Stage 5 · Your teacher cares about this one a lot</small></h2></div>
+  <div class="lvhead"><div class="block">5</div><h2>Theme<small>Quiz topic 5 · Your teacher cares about this one a lot</small></h2></div>
   <div class="card">
     <h3>The rule</h3>
     <p><b>Theme</b> = an insight about human life that the story reveals. The author almost never says it directly, so you have to <b>infer</b> it.</p>
@@ -314,12 +314,12 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
   </div>
   <details><summary>Someone says the theme is “Bravery.” What's wrong?</summary><div>It's one word, so it's only a topic. Add a message: what does the story say about bravery?</div></details>
   <details><summary>What are the 3 tests for a good theme statement?</summary><div>Arguable, provable, applicable.</div></details>
-  <div class="actions"><button class="done-btn" data-k="theme" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">PLAY STAGE 5</a></div>
+  <div class="actions"><button class="done-btn" data-k="theme" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">QUIZ: TOPIC 5</a></div>
 </section>
 
 <!-- ===================== IRONY ===================== -->
 <section class="level" id="irony">
-  <div class="lvhead"><div class="block boss">!</div><h2>Boss: Twists &amp; Irony<small>Game: Boss stage</small></h2></div>
+  <div class="lvhead"><div class="block">6</div><h2>Twists &amp; Irony<small>Quiz topic 6</small></h2></div>
   <div class="card">
     <h3>The rule</h3>
     <div class="terms">
@@ -335,7 +335,7 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
     </ul>
   </div>
   <div class="card">
-    <h3>Numbers the boss asks about</h3>
+    <h3>Numbers the quiz asks about</h3>
     <div class="terms">
       <div class="term"><b>400 francs</b><span>Mr. Loisel's rifle money, spent on the dress.</span></div>
       <div class="term"><b>36,000 francs</b><span>Cost of the replacement necklace.</span></div>
@@ -350,7 +350,7 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
   </div>
   <details><summary>What is situational irony?</summary><div>When the outcome is the exact opposite of what you expect.</div></details>
   <details><summary>What did Torres know before he sat down?</summary><div>That the barber was a rebel who might kill him. He came to find out.</div></details>
-  <div class="actions"><button class="done-btn" data-k="irony" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">FIGHT THE BOSS</a></div>
+  <div class="actions"><button class="done-btn" data-k="irony" aria-pressed="false">DONE</button><a class="btn" href="../fiction-obby/">QUIZ: TOPIC 6</a></div>
 </section>
 
 <!-- ===================== CHEAT SHEET ===================== -->
@@ -368,10 +368,10 @@ footer a{color:var(--dim);text-decoration:none;font-weight:600;letter-spacing:.0
   </div>
 </section>
 
-<footer><a href="../">← ALL GAMES</a></footer>
+<footer><a href="../">← ALL GUIDES</a></footer>
 </div>
 
-<script src="../sync.js"></script>
+<script src="../sync.js?v=2"></script>
 <script>
 const KEY="unit1Guide.v1", keys=["stories","plot","character","conflict","pov","theme","irony"];
 let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}

@@ -118,7 +118,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
   <p class="small" id="syncnote" hidden style="margin:10px 4px 0"></p>
 </div></div>
 
-<script src="../sync.js"></script>
+<script src="../sync.js?v=2"></script>
 <script>
 /* ---------- Content ----------
    Definitions follow your teacher's class notes. Examples come from films, games and books outside the course
@@ -531,8 +531,8 @@ L("dogs","Wrap-up","Done. Close it.",`<p>The book ends on two big questions:</p>
 /* Nov 29: Your teacher's reading chunks (Nov 26), appended as dogs-317..318. */
 ,L("dogs","Reading plan","Five reading chunks",`<ol><li><b>A Wager</b> · p. 19–47</li><li><b>Majnoun and Benjy</b> · p. 49–100</li><li><b>Atticus's Last Wish</b> · p. 101–130</li><li><b>Majnoun's End</b> · p. 131–162</li><li><b>Two Gifts</b> · p. 163–186</li></ol>`,"Chapter 2 is the longest, about 50 pages. Start it early."),
 Q("dogs","Reading plan","Which chapter is the longest chunk to read?",["Chapter 2: Majnoun and Benjy (p. 49–100)","Chapter 1: A Wager (p. 19–47)","Chapter 3: Atticus's Last Wish (p. 101–130)","Chapter 5: Two Gifts (p. 163–186)"],0,"About 50 pages, so give it two or three nights.")
-/* Nov 29: exam review (exams Dec 14-17), cross-unit questions appended as exam-319..331. The run adds 20 more from every other deck. */
-,L("exam","Start here","Every unit, one deck",`<p>Exam review. Every run is different: <em class="k">12 questions that connect the units</em>, plus 20 pulled from every other deck.</p><p>Questions you've missed before come up first.</p><p>Do one run a day until the exam and try to beat your last score.</p>`,0)
+/* Nov 29: exam review (exams Dec 14-17), cross-unit questions appended as exam-319..331. The run adds 24 more from every other deck. */
+,L("exam","Start here","Every unit, one deck",`<p>Exam review. Every run is different: <em class="k">12 questions that connect the units</em>, plus 24 pulled from every other deck.</p><p>Questions you've missed before come up first.</p><p>Do one run a day until the exam and try to beat your last score.</p>`,0)
 ,Q("exam","Irony","\"Lather and Nothing Else\" and \"The Necklace\" both end with a twist you don't see coming. What device is that?",["Situational irony","Foreshadowing","Allusion","Personification"],0,"The outcome is the opposite of what you expect: Torres knew all along, and the necklace was fake.")
 ,Q("exam","Symbolism","The jade peony, Grandmama's wind chime and the albatross in The Rime all work as...",["Symbols","Similes","Settings","Narrators"],0,"Each is an object that stands for a bigger idea.")
 ,Q("exam","Conflict","In Act 1, Scene 7, Macbeth argues with himself about killing Duncan. Which Unit 1 conflict is that?",["Character vs Self","Character vs Society","Character vs Environment","Character vs Character"],0,"He's fighting his own conscience. Right and wrong, inside one person.")
@@ -568,15 +568,20 @@ function buildRun(deck){
   if(deck==="exam")return examRun();
   return CARDS.filter(c=>c.deck===deck);
 }
-/* Exam mix: the intro, then its own 12 checks shuffled in with 20 checks from the other decks.
-   At least one from each deck, missed ones first. Answers log under each card's own id. */
-const EXAM_EXTRA=20;
+/* Exam mix: the intro, then its own 12 checks shuffled in with 24 checks from the other decks.
+   Missed ones first (this device's misses plus SHEET_MISSED), then at least one from each deck, then extra
+   from the decks with nothing answered yet on any device (UNPRACTISED). Answers log under each card's own id.
+   Both lists come from the progress Sheet as of Nov 29; refresh them from the Sheet before the exams. */
+const EXAM_EXTRA=24;
+const SHEET_MISSED=["weak-197","weak-198","weak-206","weak-207","essay-256","essay-268","test-7","poetry-103"];
+const UNPRACTISED=["dogs","book","macbeth","writeup"];
 function examRun(){
   const own=CARDS.filter(c=>c.deck==="exam");
   const pool=shuffle(CARDS.filter(c=>c.deck!=="exam"&&c.t==="check"));
   const pick=[],seen=new Set();
-  pool.filter(c=>S.miss[c.id]>0).slice(0,8).forEach(c=>{pick.push(c);seen.add(c.deck)});
+  pool.filter(c=>S.miss[c.id]>0||SHEET_MISSED.includes(c.id)).slice(0,6).forEach(c=>{pick.push(c);seen.add(c.deck)});
   pool.forEach(c=>{if(pick.length<EXAM_EXTRA&&!seen.has(c.deck)&&!pick.includes(c)){pick.push(c);seen.add(c.deck)}});
+  pool.filter(c=>UNPRACTISED.includes(c.deck)).forEach(c=>{if(pick.length<EXAM_EXTRA&&!pick.includes(c))pick.push(c)});
   pool.forEach(c=>{if(pick.length<EXAM_EXTRA&&!pick.includes(c))pick.push(c)});
   return own.filter(c=>c.t==="learn").concat(shuffle(own.filter(c=>c.t==="check").concat(pick)));
 }
@@ -687,14 +692,70 @@ document.getElementById("statsbtn").onclick=()=>{
   if(!st.hidden){st.hidden=true;return}
   const fmt=d=>d?new Date(d).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"never";
   const topics=Object.entries(S.topics).map(([k,v])=>[k,v,v.r/(v.r+v.w)]).sort((a,b)=>a[2]-b[2]);
-  st.innerHTML=parentBox()+`<div class="statrow"><span>Sessions</span><span>${S.sessions}</span></div>
+  st.innerHTML=parentBox()+`<div id="allprog"></div>
+    <p class="small" style="margin:18px 4px 6px"><b>This device only</b></p>
+    <div class="statrow"><span>Sessions</span><span>${S.sessions}</span></div>
     <div class="statrow"><span>Last active</span><span>${fmt(S.last)}</span></div>
     ${Object.entries(DECKS).map(([k,v])=>{const d=S.decks[k];return `<div class="statrow"><span>${esc(v.name)}</span><span>${d&&d.runs?`${d.runs} finished · best ${d.best}%`:"not finished yet"}</span></div>`}).join("")}
     ${topics.length?`<p class="small" style="margin:14px 4px 4px">By topic, weakest first (all answers, including second tries):</p>`+topics.map(([k,v,p])=>`<div class="statrow"><span>${esc(k)}</span><span>${Math.round(p*100)}% of ${v.r+v.w}</span></div>`).join(""):'<p class="small" style="margin:14px 4px">No answers yet.</p>'}
     <p class="small" style="margin:12px 4px 0">${window.Sync&&Sync.on?"Saved on this device and sent to the progress sheet.":"Saved on this device only."}</p>`;
   st.hidden=false;
   wireParent();
+  renderAll(document.getElementById("allprog"));
 };
+/* ---------- All devices (parent key) ----------
+   Reads the summary from the progress Sheet with Sync.progress(). Needs the parent key, typed once and kept in
+   that browser only. A browser with the key saved sends nothing. "Opened" counts are left out on purpose:
+   a 'start' is logged whenever Swipe opens its default deck, so it doesn't show a deck was chosen. */
+const GUIDE_NAMES={"study-guide":["Unit 1 Survival Guide",7],poetry:["Poetry Starter",6],tpcastt:["Break a Poem",7],macbeth:["Macbeth guide",7],essay:["Essay Kit",8],"fifteen-dogs":["Fifteen Dogs guide",8],exam:["Exam Review",8]};
+const QUIZ_NAMES={setting:"Plot & Setting",character:"Character Types",conflict:"Conflict",pov:"Point of View",theme:"Theme",boss:"Twist Ending"};
+function renderAll(box){
+  if(!box||!(window.Sync&&Sync.on&&Sync.progress))return;
+  const keyForm=msg=>{
+    box.innerHTML=`<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 4px">
+      <b>All devices</b><p class="small" style="margin:6px 0 0">${msg||"See his progress from every device, not just this one. Enter the parent key once on each of your own devices. It stays in this browser, and a browser with the key never sends answers."}</p>
+      <input id="pkey" type="password" autocomplete="off" placeholder="Parent key" aria-label="Parent key" style="margin-top:10px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit">
+      <button class="linkish" id="pkeysave" style="margin:10px 0 0;padding:6px 12px;border:1px solid currentColor;border-radius:999px">Show all devices</button></div>`;
+    document.getElementById("pkeysave").onclick=()=>{const v=document.getElementById("pkey").value.trim();if(v){Sync.parentKey(v);renderAll(box)}};
+  };
+  if(!Sync.parentKey()){keyForm();return}
+  box.innerHTML='<p class="small" style="margin:0 4px 14px">Loading progress from all devices…</p>';
+  Sync.progress().then(j=>{
+    const when=d=>d?new Date(d).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",timeZone:"America/Toronto"}):"never";
+    const items=j.items||{},decks=j.decks||{},reads=j.reads||{},dayN=j.days||{};
+    const row=(name,txt,warn)=>`<div class="statrow"><span>${esc(name)}</span><span${warn?' style="color:var(--bad,#e98878)"':""}>${txt}</span></div>`;
+    const head=t=>`<p class="small" style="margin:14px 4px 4px">${t}</p>`;
+    const days=[];for(let i=0;i<7;i++){const t=new Date(Date.now()-i*86400000),k=t.toLocaleDateString("en-CA",{timeZone:"America/Toronto"});
+      days.push(row(t.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",timeZone:"America/Toronto"}),`${dayN[k]||0} answers`,!dayN[k]))}
+    const sw=Object.entries(DECKS).map(([k,v])=>{
+      const d=decks["swipe:"+k]||{};
+      if(k==="exam"){return d.runs?row(v.name,`best ${d.best}% · ${d.runs} run${d.runs>1?"s":""} · ${esc(when(d.lastAt))}`):row(v.name,"nothing answered yet",true)}
+      const ids=CARDS.filter(c=>c.deck===k&&c.t==="check").map(c=>"swipe:"+c.id),a=ids.filter(id=>items[id]).length,n=ids.length;
+      if(d.runs)return row(v.name,`best ${d.best}%${a?` · ${a}/${n} answered`:""} · ${esc(when(d.lastAt))}`,a&&a<n);
+      if(a)return row(v.name,`${a}/${n} answered, not finished`,true);
+      return row(v.name,"nothing answered yet",true);
+    }).join("");
+    const quiz=Object.entries(QUIZ_NAMES).map(([k,n])=>{const d=decks["fiction-obby:"+k]||{};
+      return d.runs?row(n,`best ${d.best}% · ${d.runs} run${d.runs>1?"s":""} · ${esc(when(d.lastAt))}`):row(n,"nothing answered yet",true)}).join("");
+    const guides=Object.entries(GUIDE_NAMES).map(([k,[n,total]])=>{
+      const done=Object.keys(reads).filter(id=>id.startsWith(k+":")&&reads[id]==="done").length;
+      return row(n,`${done}/${total} sections ticked`,!done)}).join("");
+    const miss=Object.entries(items).filter(([,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w||a[1].r-b[1].r).slice(0,10).map(([id,v])=>{
+      const c=id.startsWith("swipe:")&&CARDS.find(c=>c.id===id.slice(6));
+      return row(c?c.q:"Unit 1 quiz: "+id.split(":")[1],`missed ${v.w}× · right ${v.r}×`)}).join("");
+    box.innerHTML=`<p class="small" style="margin:0 4px 6px"><b>All devices</b> · last active ${esc(when(j.lastActive))}</p>
+      ${head("Answers, last 7 days")}${days.join("")}
+      ${head("Swipe decks (first-try answers on any device)")}${sw}
+      ${head("Unit 1 Quiz")}${quiz}
+      ${head("Guides")}${guides}
+      ${miss?head("Missed most (first tries)")+miss:""}
+      <p class="small" style="margin:10px 4px 0">This browser has the parent key, so nothing done here is sent to the progress sheet. <button class="linkish" id="pkeyforget" style="margin:0;padding:0">Forget the key here</button></p>`;
+    document.getElementById("pkeyforget").onclick=()=>{Sync.parentKey("");renderAll(box)};
+  }).catch(e=>{
+    if(e&&e.message==="badkey"){Sync.parentKey("");keyForm("That parent key didn't work. Check it and try again.");return}
+    box.innerHTML='<p class="small" style="margin:0 4px 14px">Couldn\'t reach the progress sheet. Check the connection and open this again.</p>';
+  });
+}
 /* Parent mode: while on, this browser's visits go under a separate parent id in the progress sheet. */
 function parentBox(){
   if(!(window.Sync&&Sync.on&&Sync.parent))return"";

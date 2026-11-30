@@ -1,142 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
-<title>Fiction Obby</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 1 Quiz</title>
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#141a26">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Night library: one phone-sized column. A map of stage "chapters" climbing up the page, then a full-screen run per stage.
-   Same ink-blue / cream / gold palette as the guides; the game parts (coins, hearts, stars, streaks) stay, in the new colours. */
+/* Night library. Unit 1 Quiz: six short topic quizzes on the short-fiction unit. Each one has a short review,
+   then its questions one at a time, with the answer and the reason after every pick. No lives, no points. */
 :root{
   --bg:#141a26; --card:#1b2232; --card2:#232c3f; --line:#2f3a4f; --text:#ece6d6; --dim:#a3abbb; --faint:#788197;
-  --accent:#d4b46a; --accent-dark:#a8893f; --good:#7cc79a; --bad:#e98878; --warn:#e7a35a;
+  --accent:#d4b46a; --good:#7cc79a; --bad:#e98878; --warn:#e7a35a;
   --display:"Fraunces",Georgia,"Times New Roman",serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;min-height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:520px;margin:0 auto;padding-inline:16px;padding-block:12px 40px;min-height:100%;position:relative}
-main{position:relative;z-index:1}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 a{color:var(--accent)}
-
-/* HUD */
-.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding-block:10px;background:linear-gradient(var(--bg) 75%,rgba(20,26,38,0))}
-.chip{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;
-  font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.coin{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 2px var(--accent-dark);flex:none}
-.hearts{display:flex;gap:3px}
-.heart{width:16px;height:14px;position:relative;flex:none}
-.heart::before{content:"";position:absolute;inset:0;background:var(--bad);
-  clip-path:polygon(0 25%,25% 0,50% 20%,75% 0,100% 25%,100% 50%,50% 100%,0 50%)}
-.heart.gone::before{background:var(--line)}
-.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--dim)}
-.iconbtn:active{transform:scale(.97)}
-
-/* Title */
-.logo{margin:14px 0 6px}
-.logo h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,11vw,54px);line-height:.98;margin:0;letter-spacing:-.02em}
-.logo h1 i{font-weight:400;color:var(--accent)}
-.logo p{margin:12px 0 0;max-width:36ch;color:var(--dim);text-wrap:balance}
-
-/* Map: stages climb from the bottom up */
-.map{display:flex;flex-direction:column-reverse;gap:12px;margin-top:22px}
-.plat{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:88%;text-align:left;border:0;padding:0;background:none}
-.plat:nth-child(even){margin-left:auto}
-.plat .block{width:46px;height:58px;flex:none;border-radius:3px 7px 7px 3px;background:var(--card2);border:1px solid var(--line);border-left:5px solid var(--accent);
-  display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:22px;color:var(--accent)}
-.plat.boss .block{border-left-color:var(--bad);color:var(--bad)}
-.plat.locked .block{border-left-color:var(--faint);color:var(--faint)}
-.plat .meta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
-.plat .meta b{display:block;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.15}
-.plat .meta span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
-.plat.locked .meta{opacity:.55}
-.stars{display:flex;gap:2px}
-.star{width:15px;height:15px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.star.on{background:var(--accent)}
-.plat:not(.locked):active .meta{border-color:var(--accent)}
-.lavabar{margin-top:16px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.lavabar::before,.lavabar::after{content:"";flex:1;height:1px;background:var(--line)}
-.badges{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.badges h2,.panel h2{font-family:var(--display);font-weight:600;font-size:18px;margin:0 0 10px}
-.badgerow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.badge{border:1px dashed var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:11px;font-weight:600;line-height:1.2;color:var(--faint);min-width:0}
-.badge i{display:block;width:22px;height:30px;margin:0 auto 6px;background:var(--line);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
-.badge.on{border:1px solid rgba(212,180,106,.5);color:var(--text);background:rgba(212,180,106,.08)}
-.badge.on i{background:var(--accent)}
-
-/* Run screen */
-.run{display:flex;flex-direction:column;gap:12px}
-.progress{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
-.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
-.stagehead{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.card .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.card .scene{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;font-family:var(--display);font-style:italic;font-size:16px;color:#d9d2c0}
-.card h3{margin:0;font-family:var(--display);font-size:21px;line-height:1.25;font-weight:600;text-wrap:balance}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.top a,.top button{background:none;border:0;padding:6px 0;color:var(--dim);font-size:14px;font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(38px,10vw,50px);line-height:1;margin:14px 0 8px;letter-spacing:-.02em}
+h1 i{font-weight:400;color:var(--accent)}
+.lede{color:var(--dim);margin:0 0 20px;max-width:38ch}
+.topic{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.topic .n{font-family:var(--display);font-size:20px;color:var(--accent);width:22px;text-align:center}
+.topic b{display:block;font-family:var(--display);font-weight:600;font-size:17px}
+.topic span{font-size:13px;color:var(--dim)}
+.topic .sc{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+.topic .sc.done{color:var(--good)}
+.head{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:6px 0 8px}
+.bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.card h2{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.25;margin:0;text-wrap:balance}
+.card ul{margin:10px 0 0;padding-left:20px}.card li{margin:6px 0}
+.scene{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;font-family:var(--display);font-style:italic;color:#d9d2c0}
 .choices{display:grid;gap:10px}
-.choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;
-  font-weight:500;font-size:16px;line-height:1.3;min-height:52px}
-.choice:active:not([disabled]){transform:scale(.99);border-color:var(--accent)}
-.choice.right{background:rgba(124,199,154,.14);border-color:var(--good);color:var(--good)}
-.choice.wrong{background:rgba(233,136,120,.12);border-color:var(--bad);color:var(--bad)}
-.choice[disabled]{cursor:default}
-.choice.dim{opacity:.45}
-.feedback{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
-.feedback.ok{border-color:rgba(124,199,154,.55)}
-.feedback.no{border-color:rgba(233,136,120,.55)}
-.feedback b{font-family:var(--display);font-weight:600;font-size:19px;display:block;margin-bottom:4px}
-.feedback.ok b{color:var(--good)}.feedback.no b{color:var(--bad)}
-.feedback p{margin:0 0 12px;line-height:1.45}
-.big{display:block;width:100%;font-size:15px;font-weight:600;letter-spacing:.06em;border:1px solid var(--accent);border-radius:14px;padding:14px;background:var(--accent);color:var(--bg)}
-.big:active{transform:scale(.98)}
-.big.alt{background:var(--card2);color:var(--text);border-color:var(--line)}
-.powerup{border-color:rgba(212,180,106,.5)}
-.powerup .tag{color:var(--warn)}
-.powerup ul{margin:8px 0 0;padding-left:20px;line-height:1.5}
-.powerup li{margin-bottom:4px}
-.powerup h3{font-size:22px}
-.streak{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--bg);background:var(--accent);border-radius:999px;padding:3px 10px;align-self:center}
-.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:20;font-family:var(--display);font-style:italic;font-weight:600;font-size:26px;color:var(--accent);
-  pointer-events:none;white-space:nowrap}
-@media (prefers-reduced-motion:no-preference){.toast{animation:pop 1s ease-out forwards}.shake{animation:shake .35s}}
-@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
-@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-
-/* End screens + report */
-.result{text-align:center}
-.result h2{font-family:var(--display);font-weight:600;font-size:30px;margin:4px 0 8px}
-.result .stars{justify-content:center;gap:6px;margin:6px 0 12px}
-.result .star{width:36px;height:36px}
-.result p{margin:0 0 14px;line-height:1.5;color:#d9d2c0}
-.btnrow{display:grid;gap:10px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
-.miss{border-left:3px solid var(--bad);padding:6px 0 6px 12px;margin-bottom:10px;font-size:14px;line-height:1.4}
+.choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;line-height:1.35}
+.choice.right{border-color:var(--good);background:rgba(124,199,154,.1)}
+.choice.wrong{border-color:var(--bad);background:rgba(233,136,120,.1)}
+.choice.dim{opacity:.5}
+.fb{margin-top:12px;border-left:3px solid var(--good);padding:4px 0 4px 12px}
+.fb.no{border-left-color:var(--bad)}
+.fb b{display:block;margin-bottom:4px}.fb.ok b{color:var(--good)}.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0;color:var(--dim)}
+.btn{display:block;width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#141a26;font-weight:600}
+.btn.alt{background:none;color:var(--text);border-color:var(--line)}
+.miss{border-left:3px solid var(--bad);padding:6px 0 6px 12px;margin-bottom:10px;font-size:15px}
 .miss small{display:block;color:var(--good);font-weight:600;margin-top:4px}
-.note{font-size:13px;color:var(--dim);margin:8px 0 0;line-height:1.45}
-/* A gold bookmark ribbon (the old blocky avatar's spot). */
-.avatar{width:26px;height:40px;margin:0 0 10px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
-.result .avatar{margin:0 auto 10px}
-.avatar i{display:none}
-@media (prefers-reduced-motion:no-preference){.avatar.jump{animation:bob 1.2s ease-in-out infinite alternate}}
-@keyframes bob{to{transform:translateY(-5px)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
 </style>
-
+</head>
+<body>
 <div class="wrap"><main id="app"></main></div>
 
-<script src="../sync.js"></script>
+<script src="../sync.js?v=2"></script>
 <script>
-/* ============ CONTENT: from your teacher's ENL1W Unit 1 materials ============ */
+/* ============ CONTENT: from your teacher's ENL1W Unit 1 materials ============
+   Question ids are fixed (synced results and report/cards.csv use them). Append new questions; never renumber.
+   The folder name, the "fiction-obby" app id and the fictionObby.v1 storage key stay as they are, so saved
+   progress and the Sheet's history keep working. */
 const STAGES = [
-{ id:"setting", name:"Plot & Setting", badge:"Setting Scout",
-  power:{title:"Plot & Setting", pts:[
+{ id:"setting", name:"Plot & Setting",
+  review:{title:"Plot & Setting", pts:[
     "<b>Plot</b> = the shape of a story: exposition → rising action → <b>climax</b> → falling action → resolution.",
     "<b>Climax</b> = the turning point, where tension peaks.",
     "<b>Setting</b> = PLACE + TIME. Give as much important info as you can.",
@@ -155,8 +91,8 @@ const STAGES = [
   {id:"s6",q:"Where is “The Jade Peony” set?",a:"Vancouver's Chinatown",w:["Rural China","Toronto's Chinatown","Paris"],
    ex:"Grandmama searches the alleys of Keefer and Pender Streets in Vancouver's Chinatown."}
   ]},
-{ id:"character", name:"Character Types", badge:"Character Builder",
-  power:{title:"Character Types", pts:[
+{ id:"character", name:"Character Types",
+  review:{title:"Character Types", pts:[
     "<b>Protagonist</b> = main character. <b>Antagonist</b> = opposes the protagonist and creates conflict.",
     "<b>Static</b> = does NOT change by the end. <b>Dynamic</b> = DOES change.",
     "<b>Flat</b> = simple, static. <b>Round</b> = complex, realistic.",
@@ -177,8 +113,8 @@ const STAGES = [
   {id:"c7",q:"Mathilde is complex: vain, dreamy, then proud and tough. She's a…",a:"Round character",w:["Flat character","Static character","Narrator only"],
    ex:"Round = complex and realistic, with many sides."}
   ]},
-{ id:"conflict", name:"Conflict", badge:"Conflict Master",
-  power:{title:"5 Types of Conflict ⚠ ON THE TEST", pts:[
+{ id:"conflict", name:"Conflict",
+  review:{title:"5 Types of Conflict ⚠ ON THE TEST", pts:[
     "Conflict = ANY opposition facing the main character. It moves events along. Not just fights!",
     "<b>vs. Character</b>: struggles against an antagonist.",
     "<b>vs. Fate</b>: against fate or the circumstances of life.",
@@ -203,8 +139,8 @@ const STAGES = [
   {id:"k8",q:"At a Grade 9 level, how many MAIN conflicts does a short story usually have?",a:"One",w:["Five","None","Exactly three"],
    ex:"Your teacher's notes: short stories at a Grade 9 level usually have only 1 main conflict. (Lather has layers, but one drives it.)"}
   ]},
-{ id:"pov", name:"Point of View", badge:"POV Pro",
-  power:{title:"Point of View", pts:[
+{ id:"pov", name:"Point of View",
+  review:{title:"Point of View", pts:[
     "POV = the angle the story is told from.",
     "The <b>narrator</b> (voice telling the story) is NOT the <b>author</b>!",
     "<b>First person</b>: “I.” You only know what that character knows. Could be reliable or unreliable.",
@@ -224,8 +160,8 @@ const STAGES = [
   {id:"p6",sc:"Sek-Lung tells us: “I was eight when she died.”",q:"What POV is “The Jade Peony”?",a:"First person",w:["Third person omniscient","Third person limited","No narrator"],
    ex:"The youngest grandson tells his own memory with “I”: first person."}
   ]},
-{ id:"theme", name:"Theme", badge:"Theme Hunter",
-  power:{title:"Theme = Topic + Message", pts:[
+{ id:"theme", name:"Theme",
+  review:{title:"Theme = Topic + Message", pts:[
     "Theme = an insight about human life that the story reveals. It's almost never stated; you INFER it.",
     "⚠ ALWAYS more than one word. “Friendship” is a topic, not a theme.",
     "Theme is NOT the conflict, the moral, the topic, or a simple fact.",
@@ -247,13 +183,12 @@ const STAGES = [
   {id:"t7",q:"Which theme statement would your teacher call a “Hallmark card”?",a:"Friends are always there for you.",w:["True friendship requires loyalty even when it's difficult.","True power is rarely where it appears to be.","Reason can overtake the instinct to be violent."],
    ex:"Cute, shallow and not really arguable. The other three dig deeper and could start a debate."}
   ]},
-{ id:"boss", name:"BOSS: Twist Ending", badge:"Irony Slayer", boss:true,
-  power:{title:"Boss Stage: Twists & Irony", pts:[
+{ id:"boss", name:"Twists & Irony",
+  review:{title:"Twists & Irony", pts:[
     "<b>Situational irony</b> = the outcome is the exact OPPOSITE of what you expect.",
     "“Lather”: the barber thinks he holds the power… but Torres knew all along.",
     "“The Necklace”: ten years of misery to replace a necklace that was… fake.",
-    "<b>Foreshadowing</b> = hints planted early about what's coming.",
-    "Hearts are tight. You've got this."]},
+    "<b>Foreshadowing</b> = hints planted early about what's coming."]},
   qs:[
   {id:"b1",q:"What is situational irony?",a:"When the outcome is the opposite of what you expect",w:["When a character is sarcastic","When the story is set in the past","When the narrator lies"],
    ex:"Your teacher's definition: the actual outcome is the exact opposite of what you expect."},
@@ -276,160 +211,110 @@ const STAGES = [
   ]}
 ];
 
-/* ============ STATE ============ */
+/* ============ STATE (same shape as before, so saved progress carries over) ============ */
 const KEY="fictionObby.v1";
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stages)return s}catch(e){}return{coins:0,stages:{},missed:{},log:[]}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stages)return s}catch(e){}return{stages:{},missed:{},log:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let S=load();
-let DB=null;
-(async()=>{try{if(window.claude&&claude.use){DB=await claude.use("db");if(view==="report")render()}}catch(e){DB=null}})();
-
 const $=s=>document.querySelector(s);
 const app=$("#app");
-let view="map", run=null;
+let view="list",run=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const unlocked=i=>i===0||!!(S.stages[STAGES[i-1].id]&&S.stages[STAGES[i-1].id].best>0);
-const starsHTML=(n,max=3)=>Array.from({length:max},(_,i)=>`<i class="star ${i<n?"on":""}"></i>`).join("");
-const heartsHTML=(n,max=3)=>Array.from({length:max},(_,i)=>`<i class="heart ${i<n?"":"gone"}"></i>`).join("");
-function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
-function buzz(){try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+const done=s=>!!(S.stages[s.id]&&S.stages[s.id].best>0);
 
-/* ============ VIEWS ============ */
-function render(){ if(view==="map")mapView(); else if(view==="power")powerView(); else if(view==="q")qView(); else if(view==="end")endView(); else if(view==="report")reportView(); window.scrollTo(0,0) }
+function render(){({list:listView,review:reviewView,q:qView,end:endView,report:reportView})[view]();window.scrollTo(0,0)}
 
-function hud(extra=""){
-  return `<div class="hud"><div class="chip"><i class="coin"></i>${S.coins}</div>${extra}<button class="iconbtn" id="rep" aria-label="Open the progress report">REPORT</button></div>`;
-}
-
-function mapView(){
-  const cleared=STAGES.filter(s=>S.stages[s.id]&&S.stages[s.id].best>0).length;
-  app.innerHTML = hud() + `
-  <div class="logo"><div class="avatar jump"><i class="h"></i><i class="b"></i><i class="l"></i></div>
-   <h1>Fiction<br><i>Obby</i></h1>
-   <p>Climb ${STAGES.length} stages of Grade 9 English. Don't fall off. ${cleared}/${STAGES.length} cleared.</p></div>
-  <div class="map">${STAGES.map((s,i)=>{
-     const st=S.stages[s.id]; const lock=!unlocked(i);
-     return `<button class="plat ${s.boss?"boss":""} ${lock?"locked":""}" data-i="${i}" ${lock?'aria-disabled="true"':""}>
-       <span class="block">${s.boss?"!":i+1}</span>
-       <span class="meta"><b>${esc(s.name)}</b><span>${lock?"Locked: clear the stage below":`${s.qs.length} questions${st?` · best ${st.bestScore}/${s.qs.length}`:""}`}</span></span>
-       <span class="stars">${starsHTML(st?st.best:0)}</span></button>`}).join("")}</div>
-  <div class="lavabar">Start here</div>
-  <section class="badges"><h2>Badges</h2><div class="badgerow">${STAGES.map(s=>{const on=S.stages[s.id]&&S.stages[s.id].best>0;return `<div class="badge ${on?"on":""}"><i></i>${esc(s.badge)}</div>`}).join("")}</div></section>
-  <p style="text-align:center;margin-top:18px"><a href="../" style="color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em">← All games</a></p>`;
-  app.querySelectorAll(".plat").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlocked(i)){toast("LOCKED");return}startStage(i)});
+function listView(){
+  const n=STAGES.filter(done).length;
+  app.innerHTML=`<div class="top"><a href="../">← All</a><button id="rep">Progress</button></div>
+  <h1>Unit 1<br><i>Quiz</i></h1>
+  <p class="lede">Six short quizzes on short fiction. Each starts with a quick review. ${n}/${STAGES.length} done.
+  Need the notes first? Read the <a href="../study-guide/">Survival Guide</a>.</p>
+  ${STAGES.map((s,i)=>{const r=S.stages[s.id];return `<button class="topic" data-i="${i}"><span class="n">${i+1}</span>
+    <span><b>${esc(s.name)}</b><span>${s.qs.length} questions</span></span>
+    <span class="sc${r&&r.best>0?" done":""}">${r&&r.bestScore!=null&&r.attempts?`Best ${r.bestScore}/${s.qs.length}`:"Start"}</span></button>`}).join("")}`;
+  app.querySelectorAll(".topic").forEach(b=>b.onclick=()=>startStage(+b.dataset.i));
   $("#rep").onclick=()=>{view="report";render()};
 }
 
-function startStage(i){
-  const st=STAGES[i];
-  run={i,stage:st,qs:shuffle(st.qs),k:0,hearts:st.boss?2:3,max:st.boss?2:3,correct:0,streak:0,coins:0,missed:[],answered:false};
-  view="power";render();
-}
+function startStage(i){run={i,stage:STAGES[i],qs:shuffle(STAGES[i].qs),k:0,correct:0,missed:[],answered:false};view="review";render()}
 
-function powerView(){
+function reviewView(){
   const st=run.stage;
-  app.innerHTML = hud() + `<div class="run">
-   <div class="stagehead">STAGE ${st.boss?"BOSS":run.i+1} · ${esc(st.name).toUpperCase()}</div>
-   <div class="card powerup"><span class="tag">POWER-UP · READ THIS FIRST</span><h3>${esc(st.power.title)}</h3><ul>${st.power.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>
-   <p style="margin:0;color:var(--dim);text-align:center">${run.max} hearts · ${run.qs.length} jumps · 3 in a row = double coins</p>
-   <button class="big" id="go">START RUN</button>
-   <button class="big alt" id="back">Back to map</button></div>`;
+  app.innerHTML=`<div class="top"><button id="back">← Topics</button><span></span></div>
+  <div class="head">${run.i+1} · ${esc(st.name)} · Review</div>
+  <div class="card"><h2>${esc(st.review.title)}</h2><ul>${st.review.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+  <button class="btn" id="go">Start the ${run.qs.length} questions</button>`;
   $("#go").onclick=()=>{view="q";render()};
-  $("#back").onclick=()=>{view="map";render()};
-  $("#rep").onclick=()=>{view="report";render()};
+  $("#back").onclick=()=>{view="list";render()};
 }
 
 function qView(){
-  const q=run.qs[run.k]; const st=run.stage;
-  if(!q._c) q._c=shuffle([q.a,...q.w]);
-  const pct=Math.round(run.k/run.qs.length*100);
-  app.innerHTML = hud(`<div class="chip"><span class="hearts">${heartsHTML(run.hearts,run.max)}</span></div>`) + `<div class="run">
-    <div class="stagehead">STAGE ${st.boss?"BOSS":run.i+1} · JUMP ${run.k+1} OF ${run.qs.length}</div>
-    <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
-    <div class="card" id="qc">${q.sc?`<p class="scene">${esc(q.sc)}</p>`:""}<h3>${esc(q.q)}</h3></div>
-    ${run.streak>=3?`<span class="streak">STREAK ×${run.streak} · DOUBLE COINS</span>`:""}
-    <div class="choices">${q._c.map((c,j)=>`<button class="choice" data-j="${j}">${esc(c)}</button>`).join("")}</div>
-    <div id="fb"></div></div>`;
+  const q=run.qs[run.k],st=run.stage;
+  if(!q._c)q._c=shuffle([q.a,...q.w]);
+  app.innerHTML=`<div class="top"><button id="back">← Topics</button><span class="note" style="margin:0">${run.correct} right so far</span></div>
+  <div class="head">${esc(st.name)} · Question ${run.k+1} of ${run.qs.length}</div>
+  <div class="bar"><i style="width:${Math.round(run.k/run.qs.length*100)}%"></i></div>
+  <div class="card">${q.sc?`<p class="scene">${esc(q.sc)}</p>`:""}<h2>${esc(q.q)}</h2></div>
+  <div class="choices">${q._c.map((c,j)=>`<button class="choice" data-j="${j}">${esc(c)}</button>`).join("")}</div>
+  <div id="fb"></div>`;
   app.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answer(+b.dataset.j));
-  $("#rep").onclick=()=>{view="report";render()};
+  $("#back").onclick=()=>{view="list";render()};
 }
 
 function answer(j){
-  if(run.answered)return; run.answered=true;
-  const q=run.qs[run.k]; const pick=q._c[j]; const ok=pick===q.a;
-  app.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;const c=q._c[i];if(c===q.a)b.classList.add("right");else if(i===j)b.classList.add("wrong");else b.classList.add("dim")});
-  if(ok){run.correct++;run.streak++;const gain=run.streak>=3?20:10;run.coins+=gain;S.coins+=gain;toast(`+${gain}`)}
-  else{run.streak=0;run.hearts--;run.missed.push(q.id);S.missed[q.id]=(S.missed[q.id]||0)+1;buzz();
-    const qc=$("#qc");qc.classList.remove("shake");void qc.offsetWidth;qc.classList.add("shake");
-    const hs=app.querySelector(".hearts");if(hs)hs.innerHTML=heartsHTML(run.hearts,run.max)}
-  save();
+  if(run.answered)return;run.answered=true;
+  const q=run.qs[run.k],ok=q._c[j]===q.a;
+  app.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;const c=q._c[i];b.classList.add(c===q.a?"right":i===j?"wrong":"dim")});
+  if(ok)run.correct++;else{run.missed.push(q.id);S.missed[q.id]=(S.missed[q.id]||0)+1;save()}
   window.Sync&&Sync.log("answer",q.id,ok?"right":"wrong","first");
-  const hud0=app.querySelector(".hud .chip");if(hud0)hud0.innerHTML=`<i class="coin"></i>${S.coins}`;
-  const dead=run.hearts<=0; const last=run.k===run.qs.length-1;
-  $("#fb").innerHTML=`<div class="feedback ${ok?"ok":"no"}"><b>${ok?["NAILED IT","CLEAN JUMP","EZ","LET'S GO"][Math.floor(Math.random()*4)]:"OOF"}</b>
-    ${ok?"":`<p><strong>Answer:</strong> ${esc(q.a)}</p>`}<p>${esc(q.ex)}</p>
-    <button class="big" id="nx">${dead?"FELL IN THE LAVA…":last?"FINISH STAGE":"NEXT JUMP"}</button></div>`;
-  $("#nx").onclick=()=>{ if(dead){finish(false)} else if(last){finish(true)} else {run.k++;run.answered=false;render()} };
+  const last=run.k===run.qs.length-1;
+  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Right":"Not quite"}</b>${ok?"":`<p>Answer: ${esc(q.a)}</p>`}<p>${esc(q.ex)}</p></div>
+    <button class="btn" id="nx">${last?"See your score":"Next question"}</button>`;
+  $("#nx").onclick=()=>{if(last)finish();else{run.k++;run.answered=false;render()}};
   $("#fb").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
 }
 
-function finish(cleared){
-  const st=run.stage; const rec=S.stages[st.id]||{best:0,bestScore:0,attempts:0,clears:0};
-  rec.attempts++;
-  let stars=0;
-  if(cleared){rec.clears++; stars = run.hearts===run.max?3:(run.hearts>=run.max-1&&run.max>2?2:1); if(stars>rec.best)rec.best=stars; if(run.correct>rec.bestScore)rec.bestScore=run.correct}
-  rec.last=Date.now(); S.stages[st.id]=rec;
-  const entry={at:new Date().toISOString(),stage:st.id,stageName:st.name,correct:run.correct,total:run.qs.length,cleared,stars,missed:run.missed.slice()};
-  S.log.unshift(entry); S.log=S.log.slice(0,60); save();
-  window.Sync&&Sync.log("run",st.id,cleared?"cleared":"fell",run.correct+"of"+run.qs.length);
-  if(DB){DB.collection("runs").add(entry).catch(()=>{})}
-  run.stars=stars; run.cleared=cleared; view="end"; render();
+function finish(){
+  const st=run.stage,rec=S.stages[st.id]||{best:0,bestScore:0,attempts:0,clears:0};
+  rec.attempts++;rec.clears=(rec.clears||0)+1;rec.best=Math.max(rec.best||0,1);
+  if(run.correct>(rec.bestScore||0))rec.bestScore=run.correct;
+  rec.last=Date.now();S.stages[st.id]=rec;
+  S.log.unshift({at:new Date().toISOString(),stage:st.id,stageName:st.name,correct:run.correct,total:run.qs.length,cleared:true,missed:run.missed.slice()});
+  S.log=S.log.slice(0,60);save();
+  window.Sync&&Sync.log("run",st.id,"cleared",run.correct+"of"+run.qs.length); /* "cleared" = finished: the parent's tracker Sheet counts a topic as done on this value */
+  view="end";render();
 }
 
 function endView(){
-  const st=run.stage; const i=run.i; const next=STAGES[i+1];
-  const missedQs=run.missed.map(id=>st.qs.find(q=>q.id===id));
-  app.innerHTML = hud() + `<div class="run"><div class="card result">
-    ${run.cleared?`<div class="avatar jump"><i class="h"></i><i class="b"></i><i class="l"></i></div><h2>STAGE CLEARED!</h2><div class="stars">${starsHTML(run.stars)}</div>
-      <p>${run.correct}/${run.qs.length} correct · +${run.coins} coins<br><strong>Badge: ${esc(st.badge)}</strong></p>`
-     :`<h2>BACK TO CHECKPOINT</h2><p>You ran out of hearts on jump ${run.k+1}. ${run.correct} correct, +${run.coins} coins kept.<br>Read the Power-Up again, then retry. You'll get it.</p>`}
-    <div class="btnrow">
-      ${run.cleared&&next?`<button class="big" id="nextst">NEXT: ${esc(next.name).toUpperCase()}</button>`:""}
-      <button class="big ${run.cleared&&next?"alt":""}" id="again">${run.cleared?"Replay for 3 stars":"RETRY STAGE"}</button>
-      <button class="big alt" id="map">Map</button></div></div>
-    ${missedQs.length?`<div class="panel"><h2>Review these</h2>${missedQs.map(q=>`<div class="miss">${esc(q.q)}<small>✓ ${esc(q.a)}</small></div>`).join("")}</div>`:""}</div>`;
-  if($("#nextst"))$("#nextst").onclick=()=>startStage(i+1);
-  $("#again").onclick=()=>startStage(i);
-  $("#map").onclick=()=>{view="map";render()};
-  $("#rep").onclick=()=>{view="report";render()};
+  const st=run.stage,next=STAGES[run.i+1],missed=run.missed.map(id=>st.qs.find(q=>q.id===id));
+  app.innerHTML=`<div class="top"><button id="back">← Topics</button><span></span></div>
+  <div class="head">${esc(st.name)} · Done</div>
+  <div class="card"><h2>${run.correct} out of ${run.qs.length}</h2>
+    <p class="note">${missed.length?"Read the ones you missed below, then try the topic again tomorrow.":"All right. Move on to the next topic."}</p></div>
+  ${missed.length?`<div class="card"><h2>Review these</h2>${missed.map(q=>`<div class="miss" style="margin-top:10px">${esc(q.q)}<small>✓ ${esc(q.a)}</small></div>`).join("")}</div>`:""}
+  ${next?`<button class="btn" id="nextst">Next: ${esc(next.name)}</button>`:""}
+  <button class="btn alt" id="again">Try ${esc(st.name)} again</button>`;
+  if($("#nextst"))$("#nextst").onclick=()=>startStage(run.i+1);
+  $("#again").onclick=()=>startStage(run.i);
+  $("#back").onclick=()=>{view="list";render()};
 }
 
-async function reportView(){
+function reportView(){
   const allQ={};STAGES.forEach(s=>s.qs.forEach(q=>allQ[q.id]={...q,stage:s.name}));
-  const tough=Object.entries(S.missed).sort((a,b)=>b[1]-a[1]).slice(0,8).filter(([id])=>allQ[id]);
-  const fmt=t=>{try{return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return t}};
-  app.innerHTML = hud() + `<div class="run">
-   <div class="stagehead">PROGRESS REPORT</div>
-   <div class="panel"><h2>Stages</h2><div class="tablewrap"><table><thead><tr><th>Stage</th><th>Stars</th><th>Best</th><th>Tries</th><th>Last</th></tr></thead><tbody>
-   ${STAGES.map(s=>{const r=S.stages[s.id];return `<tr><td>${esc(s.name)}</td><td><span class="stars">${starsHTML(r?r.best:0)}</span></td><td>${r?`${r.bestScore}/${s.qs.length}`:"—"}</td><td>${r?r.attempts:0}</td><td>${r&&r.last?fmt(r.last):"—"}</td></tr>`}).join("")}
-   </tbody></table></div><p class="note">This device: ${S.log.length} runs played, ${S.coins} coins.</p></div>
-   <div class="panel"><h2>Keeps missing</h2>${tough.length?tough.map(([id,n])=>{const q=allQ[id];return `<div class="miss"><b>${esc(q.stage)}</b> · missed ${n}×<br>${esc(q.q)}<small>✓ ${esc(q.a)}</small></div>`}).join(""):`<p class="note">Nothing missed yet. Play a stage and tricky questions show up here.</p>`}</div>
-   <div class="panel" id="alldev"><h2>All devices</h2><p class="note">Loading…</p></div>
-   <button class="big alt" id="map">Back to map</button></div>`;
-  $("#map").onclick=()=>{view="map";render()};
-  $("#rep").onclick=()=>{};
-  const box=$("#alldev");
-  if(!DB){box.remove();return}
-  try{
-    const snap=await DB.collection("runs").orderBy("at","desc").limit(40).get();
-    if(view!=="report")return;
-    box.innerHTML=`<h2>All devices · last ${snap.size} runs</h2>`+(snap.empty?`<p class="note">No runs logged yet.</p>`:
-     `<div class="tablewrap"><table><thead><tr><th>When</th><th>Stage</th><th>Score</th><th>Result</th></tr></thead><tbody>${snap.docs.map(d=>{const r=d.data();return `<tr><td>${esc(fmt(r.at))}</td><td>${esc(r.stageName||r.stage)}</td><td>${r.correct}/${r.total}</td><td>${r.cleared?starsHTML(r.stars):"Fell"}</td></tr>`}).join("")}</tbody></table></div>`);
-  }catch(e){box.innerHTML=`<h2>All devices</h2><p class="note">Couldn't load shared runs right now. This device's progress is above.</p>`}
+  const tough=Object.entries(S.missed).sort((a,b)=>b[1]-a[1]).filter(([id])=>allQ[id]).slice(0,8);
+  const fmt=t=>{try{return new Date(t).toLocaleDateString([],{month:"short",day:"numeric"})}catch(e){return""}};
+  app.innerHTML=`<div class="top"><button id="back">← Topics</button><span></span></div>
+  <div class="head">Progress on this device</div>
+  <div class="card"><table><thead><tr><th>Topic</th><th>Best</th><th>Tries</th><th>Last</th></tr></thead><tbody>
+  ${STAGES.map(s=>{const r=S.stages[s.id];return `<tr><td>${esc(s.name)}</td><td>${r&&r.attempts?`${r.bestScore}/${s.qs.length}`:"—"}</td><td>${r?r.attempts:0}</td><td>${r&&r.last?fmt(r.last):"—"}</td></tr>`}).join("")}
+  </tbody></table></div>
+  <div class="card"><h2>Missed most</h2>${tough.length?tough.map(([id,n])=>{const q=allQ[id];return `<div class="miss" style="margin-top:10px"><b>${esc(q.stage)}</b> · missed ${n}×<br>${esc(q.q)}<small>✓ ${esc(q.a)}</small></div>`}).join(""):`<p class="note">Nothing missed yet.</p>`}</div>`;
+  $("#back").onclick=()=>{view="list";render()};
 }
 
 render();
 </script>
-
-</body></html>
+</body>
+</html>

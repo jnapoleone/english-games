@@ -1,6 +1,6 @@
 /* Builds report/map.csv and report/cards.csv, which the parent's progress tracker (a private Google Sheet) reads.
    Run after adding a deck, a guide section or a card:  node report/build.js
-   map.csv   = every guide section, Swipe deck and Obby stage, newest material first.
+   map.csv   = every guide section, Swipe deck and Unit 1 Quiz topic, newest material first.
    cards.csv = every question id with its deck, question and correct answer (already public in the pages). */
 const fs=require("fs"),path=require("path");
 const R=path.join(__dirname,"..");
@@ -14,7 +14,7 @@ const swSrc=sw.slice(sw.indexOf("const DECKS="),sw.indexOf("CARDS.forEach"));
 const {DECKS,CARDS}=new Function(swSrc+";return {DECKS,CARDS}")();
 CARDS.forEach((c,i)=>c.id=c.deck+"-"+i);
 
-/* Fiction Obby */
+/* Unit 1 Quiz (fiction-obby folder) */
 const ob=read("fiction-obby/index.html");
 const obSrc=ob.slice(ob.indexOf("const STAGES"),ob.indexOf("];",ob.indexOf("const STAGES"))+2);
 const STAGES=new Function(obSrc+";return STAGES")();
@@ -32,11 +32,11 @@ const deckRow=k=>map.push(["deck","swipe",k,"Swipe decks",DECKS[k].name]);
 guideRows(GUIDES[0]);guideRows(GUIDES[1]);guideRows(GUIDES[2]);guideRows(GUIDES[3]);
 Object.keys(DECKS).forEach(deckRow);   /* DECKS is already newest first */
 guideRows(GUIDES[4]);guideRows(GUIDES[5]);guideRows(GUIDES[6]);
-STAGES.forEach(s=>map.push(["stage","fiction-obby",s.id,"Fiction Obby",s.name]));
+STAGES.forEach(s=>map.push(["stage","fiction-obby",s.id,"Unit 1 Quiz",s.name]));
 fs.writeFileSync(path.join(__dirname,"map.csv"),csv(map));
 
 const cards=[["id","deck","question","answer"]];
 CARDS.filter(c=>c.t==="check").forEach(c=>cards.push([c.id,DECKS[c.deck].name,c.q,c.opts[c.a]]));
-STAGES.forEach(s=>(s.qs||s.questions||[]).forEach(q=>cards.push([q.id,"Fiction Obby: "+s.name,strip((q.sc?q.sc+" ":"")+q.q),strip(q.a)])));
+STAGES.forEach(s=>(s.qs||s.questions||[]).forEach(q=>cards.push([q.id,"Unit 1 Quiz: "+s.name,strip((q.sc?q.sc+" ":"")+q.q),strip(q.a)])));
 fs.writeFileSync(path.join(__dirname,"cards.csv"),csv(cards));
 console.log("map rows",map.length-1,"cards",cards.length-1);

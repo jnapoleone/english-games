@@ -3,8 +3,11 @@
  *
  * English Games progress receiver. Paste this into the Sheet's Apps Script editor.
  *
- * It can only ADD result rows to this Sheet. There is no doGet and nothing here returns
- * Sheet contents, so the public site can't read anything back.
+ * doPost can only ADD result rows to this Sheet.
+ * doGet returns a progress SUMMARY (per deck, per question, per guide section, answers per day),
+ * never raw rows or device ids, and only to a request that carries the parent key. The key lives in
+ * Project Settings > Script properties as PARENT_KEY (12+ characters), never in the public site's code.
+ * With no PARENT_KEY set, doGet answers nothing.
  * Every field must match a strict pattern, so nobody can inject a formula or free text.
  */
 const COLUMNS = ['received_at', 'at', 'device', 'app', 'kind', 'item', 'result', 'value', 'event_id'];
@@ -104,5 +107,78 @@ function doPost(request) {
     return reply({ ok: false });
   } finally {
     if (locked) lock.releaseLock();
+  }
+}
+
+/* ---------- Parent progress (read-only summary) ----------
+   Rows from a device that ever switched parent mode on (kind 'parent') are left out: those are a parent's.
+   'start' rows aren't counted at all: Swipe logs one whenever it opens its default deck, so they don't
+   show that a deck was chosen or done. */
+const MIN_KEY = 12;
+const TZ = 'America/Toronto';
+const DAYS = 14;
+
+function doGet(request) {
+  try {
+    const want = PropertiesService.getScriptProperties().getProperty('PARENT_KEY') || '';
+    const given = String((request && request.parameter && request.parameter.key) || '');
+    if (want.length < MIN_KEY || given !== want) return reply({ ok: false, error: 'key' });
+    if (!underRateLimit()) return reply({ ok: false, error: 'busy' });
+
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    const last = sheet.getLastRow();
+    const out = { ok: true, decks: {}, items: {}, reads: {}, days: {}, lastActive: '' };
+    if (last < 2) return reply(out);
+    const rows = sheet.getRange(2, 1, last - 1, COLUMNS.length).getValues();
+
+    const parentDevices = {};
+    rows.forEach(function (r) { if (String(r[4]) === 'parent') parentDevices[String(r[2])] = true; });
+
+    const cutoff = Utilities.formatDate(new Date(Date.now() - (DAYS - 1) * 86400000), TZ, 'yyyy-MM-dd');
+    const readAt = {};
+    function deck(key) {
+      return out.decks[key] || (out.decks[key] = { runs: 0, best: 0, lastScore: '', lastAt: '' });
+    }
+    function score(d, at, value, extraRuns) {
+      d.runs += extraRuns;
+      const m = /^(\d+)of(\d+)$/.exec(value);
+      if (m && Number(m[2]) > 0) d.best = Math.max(d.best, Math.round(100 * Number(m[1]) / Number(m[2])));
+      if (at > d.lastAt) { d.lastAt = at; d.lastScore = value; }
+    }
+
+    rows.forEach(function (r) {
+      const at = String(r[1]), device = String(r[2]), app = String(r[3]), kind = String(r[4]);
+      const item = String(r[5]), result = String(r[6]), value = String(r[7]);
+      if (parentDevices[device]) return;
+      if (!WHEN.test(at) || !WORD.test(app) || !WORD.test(kind) || !WORD.test(item)) return;
+      const key = app + ':' + item;
+      if ((kind === 'answer' || kind === 'finish' || kind === 'run' || kind === 'read') && at > out.lastActive) out.lastActive = at;
+      if (kind === 'finish' || kind === 'run') {
+        if (/^\d+of[1-9]\d*$/.test(value)) score(deck(key), at, value, 1);
+      } else if (kind === 'past_deck') {
+        /* backfill from before sync: "best74runs1" */
+        const m = /^best(\d+)runs(\d+)$/.exec(value);
+        if (m && Number(m[2]) > 0) {
+          const d = deck(key);
+          d.runs += Number(m[2]);
+          d.best = Math.max(d.best, Math.min(100, Number(m[1])));
+          if (at > d.lastAt) d.lastAt = at;
+        }
+      } else if (kind === 'answer') {
+        const it = out.items[key] || (out.items[key] = { r: 0, w: 0, last: '' });
+        if (value === 'first') { if (result === 'right') it.r++; else if (result === 'wrong') it.w++; }
+        if (at > it.last) it.last = at;
+        const day = Utilities.formatDate(new Date(at), TZ, 'yyyy-MM-dd');
+        if (day >= cutoff) out.days[day] = (out.days[day] || 0) + 1;
+      } else if (kind === 'read' || kind === 'past_read') {
+        if ((result === 'done' || result === 'undone') && !(readAt[key] > at)) {
+          readAt[key] = at;
+          out.reads[key] = result;
+        }
+      }
+    });
+    return reply(out);
+  } catch (err) {
+    return reply({ ok: false });
   }
 }

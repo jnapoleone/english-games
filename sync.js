@@ -2,11 +2,13 @@
 
    Sends ONLY: a random device id, card/question/section ids, right/wrong, scores, timestamps. No name, no answers typed, nothing else.
    Never changes or removes the games' own saved progress. If anything here fails, the games carry on as normal.
-   ENDPOINT is an add-only Google Apps Script URL (sync/Code.gs). It cannot be used to read the Sheet.
+   ENDPOINT is the Google Apps Script URL (sync/Code.gs). Posting can only add rows. Reading gives back a progress
+   summary, and only with the parent key, which a parent types in once on their own device. It isn't in this code.
+   A device with the parent key saved never sends anything, so a parent checking or testing doesn't add to the record.
    Results wait on the device and are sent later if there's no connection.
    Parent mode (switch on the Swipe "Progress (for parents)" screen): while on, this browser logs under a separate
    parent device id, so a parent's browsing on a shared phone isn't counted as his. It ends after 30 minutes idle,
-   when turned off, or as soon as a question is answered or an Obby stage is run (that's him, so it counts as his). */
+   when turned off, or as soon as a question is answered or a Unit 1 Quiz topic is finished (that's him, so it counts as his). */
 (function(){
 "use strict";
 var ENDPOINT="https://script.google.com/macros/s/AKfycbwJvnAwPuw_DF35k5DqDlWMkwIec07y3MU2fDwsLTch-OaU7Yman_DqSL_cB_T-yB-z/exec";   /* the Apps Script web app URL. Empty = sync is off and this file does nothing. */
@@ -15,13 +17,31 @@ var PARENT_IDLE_MS=30*60000,PARENT_ENDS_ON={answer:1,run:1};
 var BATCH=200,MAX_QUEUE=3000,RETRY_MS=60000;
 var NOTE="Your right and wrong answers now go to a private sheet your dad can see, with no name attached, so your reviews get built around what you miss.";
 
-var API={on:false,note:NOTE,log:function(){},flush:function(){},parent:{on:false,start:function(){},stop:function(){}}};
+var API={on:false,note:NOTE,log:function(){},flush:function(){},parent:{on:false,start:function(){},stop:function(){}},
+  parentKey:function(){return""},progress:function(){return Promise.reject(new Error("off"))}};
 window.Sync=API;
 if(!ENDPOINT)return;
 
 var mem=[],memOnly=false,busy=false,nextTry=0,timer=null,seq=0;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+/* ---------- Parent progress from all devices ----------
+   The parent key is typed in once on a parent's device and kept only in that browser (englishParent.key;
+   the subjects share one site, so each keeps its own prefix). It only ever goes to the read-only summary. */
+var K_KEY="englishParent.key";
+function keyed(){return !!get(K_KEY)}
+API.parentKey=function(v){
+  if(v===undefined)return get(K_KEY)||"";
+  if(v){put(K_KEY,String(v));try{localStorage.removeItem(K_Q)}catch(e){}mem=[]}else{try{localStorage.removeItem(K_KEY)}catch(e){}}
+};
+API.progress=function(){
+  var key=API.parentKey();
+  if(!key||!window.fetch)return Promise.reject(new Error(key?"off":"nokey"));
+  return fetch(ENDPOINT+"?key="+encodeURIComponent(key),{method:"GET",credentials:"omit",cache:"no-store",redirect:"follow"})
+    .then(function(r){return r.json()})
+    .then(function(j){if(!j||j.ok!==true)throw new Error(j&&j.error==="key"?"badkey":"failed");return j});
+};
+
 function parse(k){try{return JSON.parse(get(k))}catch(e){return null}}
 function readQ(){if(memOnly)return mem;var q=parse(K_Q);return Array.isArray(q)?q:[]}
 function writeQ(q){if(q.length>MAX_QUEUE)q=q.slice(q.length-MAX_QUEUE);if(!memOnly&&!put(K_Q,JSON.stringify(q))){memOnly=true}mem=q}
@@ -66,6 +86,7 @@ function make(id,at,app,kind,item,result,value,dv){
 
 function log(kind,item,result,value){
   try{
+    if(keyed())return; /* a parent's device (parent key saved): nothing is recorded */
     if(PARENT_ENDS_ON[kind]&&parentOn())stopParent(); /* a parent doesn't answer questions, so this is him: count it as his */
     else bump();
     var now=new Date(),q=readQ(),d=activeDev();
@@ -77,7 +98,7 @@ function log(kind,item,result,value){
 
 /* First run on a device: copy what's already saved there, so history isn't lost. Ids are fixed, so it can't double-count. */
 function backfill(){
-  if(get(K_BF))return;
+  if(get(K_BF)||keyed())return;
   var out=[],now=new Date().toISOString();
   function add(at,app,kind,item,result,value,idTail){
     out.push(make("bf-"+dev+"-"+kind+"-"+(idTail||item||"x"),at||now,app,kind,item,result,value));
@@ -107,6 +128,7 @@ function backfill(){
 
 function flush(leaving){
   try{
+    if(keyed())return;
     if(busy&&!leaving)return;
     if(!leaving&&Date.now()<nextTry)return;
     var all=readQ();
@@ -132,7 +154,7 @@ function flush(leaving){
 /* A one-time heads-up on whichever page he opens first. */
 function showNote(){
   drawBadge();
-  if(get(K_NOTE)||parentOn())return;
+  if(get(K_NOTE)||parentOn()||keyed())return;
   var d=document.createElement("div");
   d.setAttribute("role","status");
   d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:480px;margin:0 auto;background:#1b2232;color:#ece6d6;border:1px solid #2f3a4f;border-radius:12px;padding:14px;font:500 15px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45)";

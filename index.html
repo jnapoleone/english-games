@@ -79,11 +79,11 @@ a.game:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </a>
     <a class="game" href="study-guide/">
       <div class="tile gold">★</div>
-      <div><b>Unit 1 Survival Guide</b><span>Missed class? Read this first: the 3 stories + everything the game tests</span><em class="go" id="sg">READ</em></div>
+      <div><b>Unit 1 Survival Guide</b><span>Missed class? Read this first: the 3 stories + everything the quiz covers</span><em class="go" id="sg">READ</em></div>
     </a>
     <a class="game" href="fiction-obby/">
       <div class="tile">1</div>
-      <div><b>Fiction Obby</b><span>Plot, character, conflict, POV, theme + a twist-ending boss</span><em class="go" id="fo">PLAY</em></div>
+      <div><b>Unit 1 Quiz</b><span>Plot, character, conflict, POV, theme, twists and irony</span><em class="go" id="fo">START</em></div>
     </a>
     <div class="game soon" aria-disabled="true">
       <div class="tile gold">2</div>
@@ -97,11 +97,11 @@ a.game:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <p class="foot">Tip: tap Share → Add to Home Screen to keep this like an app.</p>
   <p class="foot" id="syncnote" hidden></p>
 </div>
-<script src="sync.js"></script>
+<script src="sync.js?v=2"></script>
 <script>
 if(window.Sync&&Sync.on){const n=document.getElementById("syncnote");n.textContent=Sync.note;n.hidden=false}
-try{const s=JSON.parse(localStorage.getItem("fictionObby.v1"));if(s&&s.stages){const n=Object.values(s.stages).filter(r=>r.best>0).length;document.getElementById("fo").textContent=n?`${n}/6 CLEARED · ${s.coins} COINS`:"PLAY"}}catch(e){}
-try{const g=JSON.parse(localStorage.getItem("unit1Guide.v1"));if(g){const n=Object.values(g).filter(Boolean).length;if(n)document.getElementById("sg").textContent=`${n}/7 LEVELS DONE`}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("fictionObby.v1"));if(s&&s.stages){const n=Object.values(s.stages).filter(r=>r.best>0).length;document.getElementById("fo").textContent=n?`${n}/6 TOPICS DONE`:"START"}}catch(e){}
+try{const g=JSON.parse(localStorage.getItem("unit1Guide.v1"));if(g){const n=Object.values(g).filter(Boolean).length;if(n)document.getElementById("sg").textContent=`${n}/7 SECTIONS READ`}}catch(e){}
 try{const w=JSON.parse(localStorage.getItem("englishSwipe.v1"));if(w&&w.decks){const n=Object.values(w.decks).filter(d=>d.runs>0).length;if(n)document.getElementById("sw").textContent=`${n}/15 DECKS DONE`}}catch(e){}
 try{const p=JSON.parse(localStorage.getItem("unit2Guide.v1"));if(p){const n=Object.values(p).filter(Boolean).length;if(n)document.getElementById("ps").textContent=`${n}/6 SECTIONS READ`}}catch(e){}
 try{const m=JSON.parse(localStorage.getItem("unit3Guide.v1"));if(m){const n=Object.values(m).filter(Boolean).length;if(n)document.getElementById("mb").textContent=`${n}/7 SECTIONS READ`}}catch(e){}
