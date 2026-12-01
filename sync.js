@@ -26,9 +26,11 @@ var mem=[],memOnly=false,busy=false,nextTry=0,timer=null,seq=0;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 /* ---------- Parent progress from all devices ----------
-   The parent key is typed in once on a parent's device and kept only in that browser (englishParent.key;
-   the subjects share one site, so each keeps its own prefix). It only ever goes to the read-only summary. */
-var K_KEY="englishParent.key";
+   The parent key is typed in once on a parent's device and kept only in that browser under "parent.key".
+   Every subject lives on the same site, so that one entry serves English, Geography and the rest. It only
+   ever goes to the read-only summary. Older names (englishParent.key, geoParent.key) are moved over once. */
+var K_KEY="parent.key";
+["englishParent.key","geoParent.key"].forEach(function(o){var v=get(o);if(v){if(!get(K_KEY))put(K_KEY,v);try{localStorage.removeItem(o)}catch(e){}}});
 function keyed(){return !!get(K_KEY)}
 API.parentKey=function(v){
   if(v===undefined)return get(K_KEY)||"";

@@ -97,7 +97,7 @@ a.game:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <p class="foot">Tip: tap Share → Add to Home Screen to keep this like an app.</p>
   <p class="foot" id="syncnote" hidden></p>
 </div>
-<script src="sync.js?v=2"></script>
+<script src="sync.js?v=3"></script>
 <script>
 if(window.Sync&&Sync.on){const n=document.getElementById("syncnote");n.textContent=Sync.note;n.hidden=false}
 try{const s=JSON.parse(localStorage.getItem("fictionObby.v1"));if(s&&s.stages){const n=Object.values(s.stages).filter(r=>r.best>0).length;document.getElementById("fo").textContent=n?`${n}/6 TOPICS DONE`:"START"}}catch(e){}

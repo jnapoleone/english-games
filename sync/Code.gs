@@ -112,8 +112,9 @@ function doPost(request) {
 
 /* ---------- Parent progress (read-only summary) ----------
    Rows from a device that ever switched parent mode on (kind 'parent') are left out: those are a parent's.
-   'start' rows aren't counted at all: Swipe logs one whenever it opens its default deck, so they don't
-   show that a deck was chosen or done. */
+   'start' rows only feed each deck's 'opened' count (kept to match the shared contract with Geography's
+   parents page). Swipe logs one whenever it opens its default deck, so they never count as a run, as
+   activity or as a deck being chosen, and the panels don't show them. */
 const MIN_KEY = 12;
 const TZ = 'America/Toronto';
 const DAYS = 14;
@@ -137,7 +138,7 @@ function doGet(request) {
     const cutoff = Utilities.formatDate(new Date(Date.now() - (DAYS - 1) * 86400000), TZ, 'yyyy-MM-dd');
     const readAt = {};
     function deck(key) {
-      return out.decks[key] || (out.decks[key] = { runs: 0, best: 0, lastScore: '', lastAt: '' });
+      return out.decks[key] || (out.decks[key] = { opened: 0, runs: 0, best: 0, lastScore: '', lastAt: '' });
     }
     function score(d, at, value, extraRuns) {
       d.runs += extraRuns;
@@ -153,7 +154,9 @@ function doGet(request) {
       if (!WHEN.test(at) || !WORD.test(app) || !WORD.test(kind) || !WORD.test(item)) return;
       const key = app + ':' + item;
       if ((kind === 'answer' || kind === 'finish' || kind === 'run' || kind === 'read') && at > out.lastActive) out.lastActive = at;
-      if (kind === 'finish' || kind === 'run') {
+      if (kind === 'start') {
+        deck(key).opened++; /* reported for the shared contract only: Swipe logs one on every automatic open */
+      } else if (kind === 'finish' || kind === 'run') {
         if (/^\d+of[1-9]\d*$/.test(value)) score(deck(key), at, value, 1);
       } else if (kind === 'past_deck') {
         /* backfill from before sync: "best74runs1" */

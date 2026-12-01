@@ -118,7 +118,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);lin
   <p class="small" id="syncnote" hidden style="margin:10px 4px 0"></p>
 </div></div>
 
-<script src="../sync.js?v=2"></script>
+<script src="../sync.js?v=3"></script>
 <script>
 /* ---------- Content ----------
    Definitions follow your teacher's class notes. Examples come from films, games and books outside the course
@@ -573,6 +573,11 @@ function buildRun(deck){
    from the decks with nothing answered yet on any device (UNPRACTISED). Answers log under each card's own id.
    Both lists come from the progress Sheet as of Nov 29; refresh them from the Sheet before the exams. */
 const EXAM_EXTRA=24;
+/* For the parents page that shows every subject together (it loads this page in a hidden iframe to read it).
+   Built from DECKS/CARDS, so it never goes stale. "quiz" = a finish is one run of the deck. */
+window.StudyManifest={subject:"English",app:"swipe",title:"English Swipe",
+  decks:Object.entries(DECKS).map(([id,v])=>({id,name:v.name,checks:CARDS.filter(c=>c.deck===id&&c.t==="check").length+(id==="exam"?EXAM_EXTRA:0),quiz:id==="exam"})),
+  items:Object.fromEntries(CARDS.filter(c=>c.t==="check").map(c=>[c.id,c.q]))};
 const SHEET_MISSED=["weak-197","weak-198","weak-206","weak-207","essay-256","essay-268","test-7","poetry-103"];
 const UNPRACTISED=["dogs","book","macbeth","writeup"];
 function examRun(){
@@ -693,12 +698,12 @@ document.getElementById("statsbtn").onclick=()=>{
   const fmt=d=>d?new Date(d).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"never";
   const topics=Object.entries(S.topics).map(([k,v])=>[k,v,v.r/(v.r+v.w)]).sort((a,b)=>a[2]-b[2]);
   st.innerHTML=parentBox()+`<div id="allprog"></div>
-    <p class="small" style="margin:18px 4px 6px"><b>This device only</b></p>
+    <details style="margin:18px 0 0"><summary class="small" style="margin:0 4px 6px;cursor:pointer"><b>This device only</b> (what's saved in this browser)</summary>
     <div class="statrow"><span>Sessions</span><span>${S.sessions}</span></div>
     <div class="statrow"><span>Last active</span><span>${fmt(S.last)}</span></div>
     ${Object.entries(DECKS).map(([k,v])=>{const d=S.decks[k];return `<div class="statrow"><span>${esc(v.name)}</span><span>${d&&d.runs?`${d.runs} finished · best ${d.best}%`:"not finished yet"}</span></div>`}).join("")}
     ${topics.length?`<p class="small" style="margin:14px 4px 4px">By topic, weakest first (all answers, including second tries):</p>`+topics.map(([k,v,p])=>`<div class="statrow"><span>${esc(k)}</span><span>${Math.round(p*100)}% of ${v.r+v.w}</span></div>`).join(""):'<p class="small" style="margin:14px 4px">No answers yet.</p>'}
-    <p class="small" style="margin:12px 4px 0">${window.Sync&&Sync.on?"Saved on this device and sent to the progress sheet.":"Saved on this device only."}</p>`;
+    <p class="small" style="margin:12px 4px 0">${window.Sync&&Sync.on?"Saved on this device and sent to the progress sheet.":"Saved on this device only."}</p></details>`;
   st.hidden=false;
   wireParent();
   renderAll(document.getElementById("allprog"));

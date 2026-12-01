@@ -64,7 +64,7 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
 <body>
 <div class="wrap"><main id="app"></main></div>
 
-<script src="../sync.js?v=2"></script>
+<script src="../sync.js?v=3"></script>
 <script>
 /* ============ CONTENT: from your teacher's ENL1W Unit 1 materials ============
    Question ids are fixed (synced results and report/cards.csv use them). Append new questions; never renumber.
@@ -210,6 +210,10 @@ const STAGES = [
    ex:"Ten years of hard labour, and Mathilde looks old, rough and hard by the end."}
   ]}
 ];
+/* For the parents page that shows every subject together. Built from STAGES, so it never goes stale. */
+window.StudyManifest={subject:"English",app:"fiction-obby",title:"Unit 1 Quiz",
+  decks:STAGES.map(st=>({id:st.id,name:st.name,checks:st.qs.length,quiz:true})),
+  items:Object.fromEntries(STAGES.flatMap(st=>st.qs.map(q=>[q.id,q.q])))};
 
 /* ============ STATE (same shape as before, so saved progress carries over) ============ */
 const KEY="fictionObby.v1";
