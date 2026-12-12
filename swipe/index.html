@@ -844,9 +844,10 @@ try{if(!localStorage.getItem(KEY+".ex1")){first="exam";localStorage.setItem(KEY+
 try{if(!localStorage.getItem(KEY+".fmt1")){first="format";localStorage.setItem(KEY+".fmt1","1")}}catch(e){first="format"}
 /* Same for the Fifteen Dogs test deck (Dec 9): open it once. */
 try{if(!localStorage.getItem(KEY+".fdt1")){first="dogtest";localStorage.setItem(KEY+".fdt1","1")}}catch(e){first="dogtest"}
-const h=location.hash.slice(1);if(DECKS[h])first=h;
-window.addEventListener("hashchange",()=>{const d=location.hash.slice(1);if(DECKS[d]&&d!==cur)start(d)});
+const h=location.hash.slice(1);if(DECKS[h]||h==="missed")first=h;
+window.addEventListener("hashchange",()=>{const d=location.hash.slice(1);if((DECKS[d]||d==="missed")&&d!==cur)start(d)});
 start(first);
 </script>
+<script>/* Came from Today's list (geography-games/today/): the back arrow returns there. */try{if(sessionStorage.getItem("fromToday"))document.querySelectorAll("a.home,a.ic").forEach(a=>{a.href="/geography-games/today/";a.setAttribute("aria-label","Back to Today's list")})}catch(e){}</script>
 </body>
 </html>

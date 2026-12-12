@@ -122,6 +122,9 @@ em.k{font-style:normal;color:var(--accent)}
     <p class="small">You can bring your own paper copies of Macbeth and Fifteen Dogs. No digital copies, and your teacher has no spare Fifteen Dogs to lend.</p>
   </div>
   <div class="card">
+    <p><b>What to do each day is on <a href="/geography-games/today/">Today's list</a></b>, with Geography and Science in the same place. Start there.</p>
+  </div>
+  <div class="card" hidden>
     <p>One unit at a time, then mixed rounds at the end. Today's line turns green.</p>
     <ul class="plan" id="planlist">
       <li data-d="2026-11-30"><b>Mon 30</b><span>Unit 1: the <a href="../study-guide/#cheat">cheat sheet</a>, then swipe <a href="../swipe/#test">On the test</a>.</span></li>
@@ -142,7 +145,7 @@ em.k{font-style:normal;color:var(--accent)}
       <li data-d="2026-12-15"><b>Tue 15</b><span><b>English exam, 9:15.</b> Breakfast, bathroom first, two pens, Macbeth and Fifteen Dogs.</span></li>
     </ul>
   </div>
-  <div class="card you">
+  <div class="card you" hidden>
     <span class="tag">Geography comes first</span>
     <p>Geography is Monday, so Sunday night and Monday belong mostly to Geography. That's why the big English practice is done by Saturday.</p>
   </div>
@@ -360,5 +363,6 @@ paint();
   document.querySelectorAll("#planlist li").forEach(li=>{if(li.dataset.d===today)li.classList.add("today");else if(li.dataset.d<today)li.classList.add("past")});
 })();
 </script>
+<script>/* Came from Today's list (geography-games/today/): the back arrow returns there. */try{if(sessionStorage.getItem("fromToday"))document.querySelectorAll("a.home,a.ic").forEach(a=>{a.href="/geography-games/today/";a.setAttribute("aria-label","Back to Today's list")})}catch(e){}</script>
 </body>
 </html>
