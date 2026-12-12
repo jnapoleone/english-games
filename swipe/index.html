@@ -697,7 +697,7 @@ function updateCount(){
   countEl.textContent=`${i+1}/${slides.length}`;barEl.style.width=((i+1)/slides.length*100)+"%";
   if(i>0)hint.style.opacity=0;
   if(slides[i]&&slides[i].dataset.end){
-    if(!slides[i].dataset.counted&&checks){slides[i].dataset.counted=1;window.Sync&&Sync.log("finish",cur,"",right+"of"+checks);if(cur!=="missed"){const d=S.decks[cur]||(S.decks[cur]={best:0,runs:0});d.runs++;save()}}
+    if(!slides[i].dataset.counted&&checks){slides[i].dataset.counted=1;window.Sync&&Sync.log("finish",cur,"",right+"of"+checks);if(cur!=="missed"){const d=S.decks[cur]||(S.decks[cur]={best:0,runs:0});d.runs++;d.fin=Date.now();save()}} /* fin: read by Today's list (geography-games/today/) */
     renderEnd();
   }
 }
