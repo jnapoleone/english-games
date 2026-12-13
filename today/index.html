@@ -38,6 +38,7 @@ h1{font-size:1.9rem;line-height:1.1;margin:4px 0 6px}
 .tick i{width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:16px}
 .item.done{border-color:var(--ok);background:var(--okbg)}
 .item.done b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.item:not(.done) .tick{display:none}
 .item.done .tick{color:var(--ok)}
 .item.done .tick i{background:var(--ok);border-color:var(--ok);color:var(--card)}
 .item{--c:var(--accent)}
