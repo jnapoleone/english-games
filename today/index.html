@@ -175,8 +175,10 @@ function render(){
 }
 render();
 /* Coming back from a deck (back arrow or the browser's back) re-checks what was finished. */
-window.addEventListener("pageshow",render);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+/* A copy left open for a while reloads itself, so steps added to PLAN during the day appear. */
+const LOADED=Date.now(),fresh=()=>{if(Date.now()-LOADED>6e5){location.reload();return}render()};
+window.addEventListener("pageshow",e=>e.persisted?fresh():render());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresh()});
 </script>
 </body>
 </html>
