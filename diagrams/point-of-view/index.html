@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141a26">
+<title>Point of view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Point of view: the two-question method from Swipe (weak deck) as a diagram, one scene shown four ways, then quick checks.
+   A standalone explainer: nothing is saved or sent. Night library palette, same as every page on this site. */
+:root{--bg:#141a26;--card:#1b2232;--card2:#232c3f;--line:#2f3a4f;--text:#ece6d6;--dim:#a3abbb;--faint:#788197;--accent:#d4b46a;--good:#7cc79a;--bad:#e98878;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);
+  padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto}
+a.back{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:18px 0 0}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,12vw,54px);line-height:1;margin:8px 0 10px}
+h1 i{color:var(--accent);font-weight:400}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:28px 0 10px}
+.lede{color:var(--dim);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.rule{border-left:4px solid var(--accent);background:var(--card2);border-radius:10px;padding:10px 12px;margin:14px 0}
+/* two-question flow */
+.flow{display:grid;gap:8px}
+.step{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.step b{color:var(--accent)}
+.arrow{text-align:center;color:var(--faint);font-size:18px;line-height:1}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ans div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:14px}
+.ans div b{display:block;font-family:var(--display);font-size:22px;color:var(--text)}
+.ans2{grid-template-columns:1fr 1fr}
+/* scene */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:10px}
+.tabs button{font:600 13px/1.2 var(--body);color:var(--dim);background:transparent;border:0;border-radius:9px;padding:9px 2px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#141a26}
+svg{display:block;width:100%;height:auto;border-radius:12px;background:#10151f}
+svg text{font:600 12px var(--body);fill:var(--text)}
+.cam,.bub,.you,.ray{transition:transform .7s ease,opacity .5s ease}
+.quote{font-family:var(--display);font-size:19px;line-height:1.4;margin:12px 2px 6px}
+.quote mark{background:none;color:var(--accent);font-weight:600;border-bottom:2px solid var(--accent)}
+.how{color:var(--dim);font-size:15px;margin:0 2px}
+/* checks */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.q p{margin:0 0 8px}
+.q p.s{font-family:var(--display);font-size:17px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opts button{font:600 14px var(--body);padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer}
+.opts button.right{border-color:var(--good);color:var(--good);background:rgba(124,199,154,.12)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);background:rgba(233,136,120,.12)}
+.why{margin:8px 0 0!important;color:var(--dim);font-size:14px}
+.score{color:var(--good);font-weight:600}
+@media (prefers-reduced-motion:reduce){.cam,.bub,.you,.ray{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← All English games</a>
+  <p class="eyebrow">Short fiction · Exam part 1</p>
+  <h1>Point of <i>view</i></h1>
+  <p class="lede">Who is telling the story, and whose head can they see into?</p>
+  <div class="rule"><b>The narrator is not the author.</b> The narrator is a voice the author made up.</div>
+
+  <h2>Two questions</h2>
+  <div class="card flow">
+    <div class="step"><b>1.</b> What's the pronoun in the <b>narration</b>? Read the narration, not the dialogue.</div>
+    <div class="ans"><div><b>I</b>First person</div><div><b>You</b>Second person</div><div><b>He / she</b>Third person ↓</div></div>
+    <div class="arrow">↓</div>
+    <div class="step"><b>2.</b> If it's third person: how many characters' <b>heads</b> can the narrator get into?</div>
+    <div class="ans ans2"><div><b>One</b>Third person limited</div><div><b>More than one</b>Third person omniscient</div></div>
+  </div>
+
+  <h2>One scene, four ways</h2>
+  <div class="card">
+    <div class="tabs" role="tablist" aria-label="Point of view">
+      <button role="tab" data-m="first" aria-selected="true">First</button>
+      <button role="tab" data-m="second" aria-selected="false">Second</button>
+      <button role="tab" data-m="limited" aria-selected="false">Third limited</button>
+      <button role="tab" data-m="omni" aria-selected="false">Third omniscient</button>
+    </div>
+    <svg viewBox="0 0 360 230" role="img" aria-labelledby="scenedesc">
+      <desc id="scenedesc">Jin and his coach on a team bench. A camera shows where the narrator is, and thought bubbles show whose thoughts the narrator knows.</desc>
+      <rect x="0" y="176" width="360" height="54" fill="#232c3f"/>
+      <rect x="40" y="168" width="280" height="10" rx="3" fill="#3a4560"/>
+      <!-- Jin -->
+      <g><circle cx="110" cy="122" r="17" fill="#d4b46a"/><rect x="92" y="139" width="36" height="32" rx="10" fill="#d4b46a"/>
+        <text id="jinLbl" x="110" y="200" text-anchor="middle">Jin</text></g>
+      <!-- Coach -->
+      <g><circle cx="250" cy="116" r="18" fill="#7d8fb3"/><rect x="230" y="134" width="40" height="38" rx="10" fill="#7d8fb3"/>
+        <text x="262" y="200" text-anchor="middle">Coach</text></g>
+      <!-- thought bubbles: known (text) or unknown (?) -->
+      <g class="bub" id="bJin"><rect x="34" y="40" width="128" height="42" rx="14" fill="#ece6d6"/><circle cx="96" cy="90" r="5" fill="#ece6d6"/><circle cx="102" cy="100" r="3" fill="#ece6d6"/>
+        <text x="98" y="58" text-anchor="middle" style="fill:#141a26">My heart is</text><text x="98" y="73" text-anchor="middle" style="fill:#141a26">pounding</text></g>
+      <g class="bub" id="bJinQ" opacity="0"><rect x="72" y="46" width="52" height="34" rx="14" fill="none" stroke="#788197" stroke-dasharray="4 3"/><text x="98" y="69" text-anchor="middle" style="fill:#788197;font-size:18px">?</text></g>
+      <g class="bub" id="bCoach" opacity="0"><rect x="196" y="34" width="132" height="42" rx="14" fill="#ece6d6"/><circle cx="252" cy="84" r="5" fill="#ece6d6"/><circle cx="250" cy="94" r="3" fill="#ece6d6"/>
+        <text x="262" y="52" text-anchor="middle" style="fill:#141a26">He's ready.</text><text x="262" y="67" text-anchor="middle" style="fill:#141a26">Put him in.</text></g>
+      <g class="bub" id="bCoachQ"><rect x="226" y="42" width="52" height="34" rx="14" fill="none" stroke="#788197" stroke-dasharray="4 3"/><text x="252" y="65" text-anchor="middle" style="fill:#788197;font-size:18px">?</text></g>
+      <!-- the narrator's camera -->
+      <g class="cam" id="cam"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#e98878"/><circle cx="0" cy="0" r="6" fill="#141a26"/><circle cx="0" cy="0" r="3" fill="#e98878"/><path d="M14 -5 L22 -9 L22 9 L14 5 Z" fill="#e98878"/>
+        <text id="camLbl" x="0" y="-16" text-anchor="middle" style="fill:#e98878">narrator</text></g>
+      <!-- second person: the reader -->
+      <g class="you" id="you" opacity="0"><circle cx="180" cy="214" r="11" fill="#7cc79a"/><text x="180" y="218" text-anchor="middle" style="fill:#141a26;font-size:10px">YOU</text></g>
+    </svg>
+    <p class="quote" id="quote"></p>
+    <p class="how" id="how"></p>
+  </div>
+
+  <h2>Watch for the trap</h2>
+  <div class="card">
+    <p class="quote" style="margin-top:0">"You'd better run," Kai said. He looked back, unsure whether anyone had heard him.</p>
+    <p class="how">The "you" is only in the <b>dialogue</b>. The narration says "he" and stays in Kai's head, so it's <b>third person limited</b>.</p>
+  </div>
+
+  <h2>Which point of view?</h2>
+  <div id="checks"></div>
+  <p class="score" id="score"></p>
+</div>
+<script>
+"use strict";
+/* Scene: where the narrator's camera sits and whose thoughts show, for each point of view. */
+const MODES={
+ first:{cam:null,name:'Jin = "I", the narrator',show:["bJin","bCoachQ"],you:0,
+   q:'<mark>I</mark> had no idea what Coach was thinking. <mark>I</mark> only knew my heart was pounding.',
+   how:"Jin is telling the story himself, as \"I\". You only get what he knows: Coach's thoughts are a question mark."},
+ second:{cam:null,name:"You (the reader)",show:["bJin","bCoachQ"],you:0,
+   q:'<mark>You</mark> have no idea what Coach is thinking. <mark>You</mark> only know your heart is pounding.',
+   how:"The narration says \"you\", so the reader becomes the character. It's rare. Check it's the narration, not a character talking."},
+ limited:{cam:[60,150,"narrator"],name:"Jin",show:["bJin","bCoachQ"],you:0,
+   q:'Jin had no idea what <mark>his</mark> coach was thinking. <mark>He</mark> only knew his own heart was pounding.',
+   how:"\"He\", but the narrator is locked inside ONE head: Jin's. Coach's thoughts are a question mark. Third person limited."},
+ omni:{cam:[180,24,"narrator"],name:"Jin",show:["bJin","bCoach"],you:0,
+   q:'Jin\'s heart was pounding. Across the bench, <mark>Coach</mark> was already sure <mark>he</mark> was ready.',
+   how:"The narrator knows what BOTH of them think. More than one head = the god's-eye view: third person omniscient."}
+};
+const $=id=>document.getElementById(id);
+function show(m){
+  const M=MODES[m];
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));
+  /* first and second person: no outside narrator; the narrator (or the reader) IS the character */
+  if(M.cam){$("cam").style.transform=`translate(${M.cam[0]}px,${M.cam[1]}px)`;$("camLbl").textContent=M.cam[2]}
+  $("cam").style.opacity=M.cam?1:0;
+  $("jinLbl").textContent=M.name;$("jinLbl").style.fill=M.cam?"":"#d4b46a";
+  ["bJin","bJinQ","bCoach","bCoachQ"].forEach(id=>$(id).style.opacity=M.show.includes(id)?1:0);
+  $("you").style.opacity=M.you;
+  $("quote").innerHTML=M.q;$("how").textContent=M.how;
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.m));
+show("first");
+
+/* Quick checks: new sentences, same skill as the ones he missed. Nothing is saved. */
+const F="First person",S="Second person",L="Third limited",O="Third omniscient";
+const QS=[
+ ["Priya couldn't tell if the judges liked her song. She just knew her hands were shaking.",[F,S,L,O],L,"\"She\", and only Priya's thoughts. One head = third person limited."],
+ ["You open the door. The room is dark, and you hear someone breathing.",[F,S,L,O],S,"\"You\" in the narration puts the reader in the story. Second person."],
+ ["Leo hoped nobody noticed. On the other side of the gym, Ana had noticed, and she was already laughing.",[F,S,L,O],O,"The narrator gets into Leo's head AND Ana's. More than one head = omniscient."],
+ ["I told everyone I wasn't scared. I was lying.",[F,S,L,O],F,"\"I\" telling their own story. First person."],
+ ["\"You need to slow down,\" his mother said. Sam didn't answer. He was too angry to think.",[F,S,L,O],L,"The \"you\" is dialogue. The narration says \"he\" and stays in Sam's head. Third limited."],
+ ["True or false: in a first-person story, the \"I\" is the author.",["True","False"],"False","The narrator is a voice the author created, even when it says \"I\"."]
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let right=0,done=0;
+$("checks").innerHTML=QS.map(([q,opts],i)=>`<div class="q" data-i="${i}"><p class="s">${i+1}. ${esc(q)}</p><div class="opts">${opts.map(o=>`<button>${esc(o)}</button>`).join("")}</div></div>`).join("");
+document.querySelectorAll(".q").forEach(box=>{const [, ,ans,why]=QS[box.dataset.i];
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;done++;
+    const ok=b.textContent===ans;if(ok)right++;b.classList.add(ok?"right":"wrong");
+    if(!ok)[...box.querySelectorAll("button")].find(x=>x.textContent===ans).classList.add("right");
+    box.insertAdjacentHTML("beforeend",`<p class="why">${ok?"Yes. ":"Not quite. "}${esc(why)}</p>`);
+    if(done===QS.length)$("score").textContent=`${right} of ${QS.length} right.`+(right===QS.length?" You've got point of view.":" Go back to the two questions and try the scene again.")})});
+</script>
+</body>
+</html>

@@ -65,3 +65,7 @@ The content is written for a teenager reading on a phone: short, plain sentences
 ## Today's English (exam week)
 
 `today/index.html` is the exam-week checklist for this subject only. The same file lives in geography-games/today/ and the other subject repo, differing only in `SUBJECT`; keep the copies identical otherwise. See geography-games' CLAUDE.md. The day-by-day exam plan on this site is hidden in favour of it.
+
+## Diagram pages
+
+`diagrams/<topic>/index.html` are standalone explainers (SVG + CSS), not linked from the decks or the home page; the parent shares them directly. `point-of-view/` covers the two-question method, one scene shown four ways, and six unsaved quick checks. They save and send nothing, so they do not load `sync.js` and need no `report/build.js` entry.
