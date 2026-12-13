@@ -61,3 +61,7 @@ Every page shares one look, copied into each page's inline `<style>` (there's no
 ## Writing style
 
 The content is written for a teenager reading on a phone: short, plain sentences in the second person ("you"). Commit messages describe the content change, mention which dated class material it came from, and note any appended card id ranges.
+
+## Today's English (exam week)
+
+`today/index.html` is the exam-week checklist for this subject only. The same file lives in geography-games/today/ and the other subject repo, differing only in `SUBJECT`; keep the copies identical otherwise. See geography-games' CLAUDE.md. The day-by-day exam plan on this site is hidden in favour of it.
