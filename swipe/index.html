@@ -617,20 +617,24 @@ function buildRun(deck){
 /* Exam mix: the intro, then its own 12 checks shuffled in with 24 checks from the other decks.
    Missed ones first (this device's misses plus SHEET_MISSED), then at least one from each deck, then extra
    from the decks with nothing answered yet on any device (UNPRACTISED). Answers log under each card's own id.
-   Both lists come from the progress Sheet as of Nov 29; refresh them from the Sheet before the exams. */
+   Up to 16 misses per run. SHEET_MISSED was refreshed from the Sheet on Dec 13 (Dec 12 misses); UNPRACTISED is as of Nov 29. */
 const EXAM_EXTRA=24;
 /* For the parents page that shows every subject together (it loads this page in a hidden iframe to read it).
    Built from DECKS/CARDS, so it never goes stale. "quiz" = a finish is one run of the deck. */
 window.StudyManifest={subject:"English",app:"swipe",title:"English Swipe",
   decks:Object.entries(DECKS).map(([id,v])=>({id,name:v.name,checks:CARDS.filter(c=>c.deck===id&&c.t==="check").length+(id==="exam"?EXAM_EXTRA:0),quiz:id==="exam"})),
   items:Object.fromEntries(CARDS.filter(c=>c.t==="check").map(c=>[c.id,c.q]))};
-const SHEET_MISSED=["weak-197","weak-198","weak-206","weak-207","essay-256","essay-268","test-7","poetry-103"];
+/* Dec 12 first-try misses from the progress Sheet (both devices he used), then the Nov 29 list. Earlier = shown first.
+   exam-323 and exam-331 (also missed Dec 12) are Exam mix's own cards, so every run has them anyway. */
+const SHEET_MISSED=["test-27","test-25","test-28","test-22","myth-93","macbeth-249","writeup-216","dogs-308","format-333","macbeth-244","rime-187","essay-256","book-275","essay-261",
+  "weak-197","weak-198","weak-206","weak-207","essay-268","test-7","poetry-103"];
 const UNPRACTISED=["dogs","book","macbeth","writeup"];
 function examRun(){
   const own=CARDS.filter(c=>c.deck==="exam");
   const pool=shuffle(CARDS.filter(c=>c.deck!=="exam"&&c.t==="check"));
   const pick=[],seen=new Set();
-  pool.filter(c=>S.miss[c.id]>0||SHEET_MISSED.includes(c.id)).slice(0,6).forEach(c=>{pick.push(c);seen.add(c.deck)});
+  const rank=c=>S.miss[c.id]>0?-1:SHEET_MISSED.indexOf(c.id); /* this device's misses, then the Sheet's in list order */
+  pool.filter(c=>S.miss[c.id]>0||SHEET_MISSED.includes(c.id)).sort((a,b)=>rank(a)-rank(b)).slice(0,16).forEach(c=>{pick.push(c);seen.add(c.deck)});
   pool.forEach(c=>{if(pick.length<EXAM_EXTRA&&!seen.has(c.deck)&&!pick.includes(c)){pick.push(c);seen.add(c.deck)}});
   pool.filter(c=>UNPRACTISED.includes(c.deck)).forEach(c=>{if(pick.length<EXAM_EXTRA&&!pick.includes(c))pick.push(c)});
   pool.forEach(c=>{if(pick.length<EXAM_EXTRA&&!pick.includes(c))pick.push(c)});
