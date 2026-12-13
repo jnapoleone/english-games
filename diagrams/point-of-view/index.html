@@ -175,7 +175,7 @@ document.querySelectorAll(".q").forEach(box=>{const [, ,ans,why]=QS[box.dataset.
 /* Today's list: ticks this explainer off once every check is answered (this device only; not in parent mode).
    Opened from the list, the back link returns there. */
 function markDone(){try{if(localStorage.getItem("parent.key")||Number(localStorage.getItem("geoParent.until")||0)>Date.now())return;
-  const d=JSON.parse(localStorage.getItem("diagrams.v1")||"{}");d["point-of-view/"]=Date.now();localStorage.setItem("diagrams.v1",JSON.stringify(d))}catch(e){}}
+  const d=JSON.parse(localStorage.getItem("diagrams.v1")||"{}");d["point-of-view/"]=Date.now();d["point-of-view/score"]=right+" of "+QS.length;localStorage.setItem("diagrams.v1",JSON.stringify(d))}catch(e){}}
 try{if(sessionStorage.getItem("fromToday")){const b=document.querySelector("a.back");b.href="/english-games/today/";b.textContent="← Back to Today's English"}}catch(e){}
 </script>
 </body>
