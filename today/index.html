@@ -87,6 +87,7 @@ const APPS={
   esee: {s:"English",url:"/english-games/diagrams/",key:"diagrams.v1"}
 };
 const EXAM={Geography:"2026-12-14",English:"2026-12-15",Science:"2026-12-17"};
+const EXAM_AT={Geography:"9:15",English:"9:00",Science:"9:15"}; /* English: the teacher's review sheet says 9:00 AM */
 const EXAM_NOTE={Geography:"One page, nothing new.",English:"Bring two pens, Macbeth and Fifteen Dogs.",Science:"Before school, only the ones you still get wrong."};
 /* Each day: [date, items]. Item: [app, deck, name, minutes]. Each site shows only its own subject's items. */
 const PLAN=[
@@ -144,8 +145,8 @@ function steps(today){
 function examLine(today){
   const days=Math.round((dayStart(EX)-dayStart(today))/864e5);
   if(days<0)return `Your ${SUBJECT} exam is done. Well done.`;
-  if(days===0)return `<b>${SUBJECT} exam today at 9:15.</b> ${EXAM_NOTE[SUBJECT]}`;
-  return `${SUBJECT} exam: <b>${days===1?"tomorrow":dow(EX)} at 9:15</b>.`;
+  if(days===0)return `<b>${SUBJECT} exam today at ${EXAM_AT[SUBJECT]}.</b> ${EXAM_NOTE[SUBJECT]}`;
+  return `${SUBJECT} exam: <b>${days===1?"tomorrow":dow(EX)} at ${EXAM_AT[SUBJECT]}</b>.`;
 }
 
 function render(){
