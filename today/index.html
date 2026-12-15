@@ -84,7 +84,8 @@ const APPS={
   elec: {s:"Science",url:"/science-games/electricity/#",key:"electricitySwipe.v1"},
   /* explainer pages (diagrams/<topic>/): they save diagrams.v1 = {"<topic>/": ms} when all their checks are answered */
   gsee: {s:"Geography",url:"/geography-games/diagrams/",key:"diagrams.v1"},
-  esee: {s:"English",url:"/english-games/diagrams/",key:"diagrams.v1"}
+  esee: {s:"English",url:"/english-games/diagrams/",key:"diagrams.v1"},
+  ssee: {s:"Science",url:"/science-games/diagrams/",key:"diagrams.v1"}
 };
 const EXAM={Geography:"2026-12-14",English:"2026-12-15",Science:"2026-12-17"};
 const EXAM_AT={Geography:"9:15",English:"9:00",Science:"9:15"}; /* English: the teacher's review sheet says 9:00 AM */
@@ -99,7 +100,9 @@ const PLAN=[
  ["2026-12-14",[["gsee","exam-morning/","Exam morning: everything on one page, then 5 questions",10],
    ["eng","format","Exam format",10],["eng","missed","Ones I've missed",10],["eng","macbeth","Macbeth: who's who, the five acts, the key scenes",15],
    ["space","boss","Earth & Space review",15]]],
- ["2026-12-15",[["esee","morning-review/","Morning review: what to remember, then 6 questions",10],["chem","boss","Chemistry review",15],["bio","boss","Biology review",15],["elec","boss","Electricity review",10]]],
+ ["2026-12-15",[["esee","morning-review/","Morning review: what to remember, then 6 questions",10],["chem","boss","Chemistry review",15],
+   ["ssee","sci-biology/","Watch: Biology in pictures, then 6 quick checks",8],["bio","boss","Biology review",15],
+   ["ssee","sci-electricity/","Watch: Electricity in pictures, then 6 quick checks",8],["elec","boss","Electricity review",10]]],
  ["2026-12-16",[["bio","exam","Biology practice test",15],["chem","test","Chemistry practice test",15],["elec","boss","Electricity review",10],
    ["bio","boss","Biology review",10],["space","boss","Earth & Space review",10]]],
  ["2026-12-17",[["bio","missed","Biology: ones I've missed",3],["space","missed","Earth & Space: ones I've missed",3],
@@ -117,12 +120,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 /* When this device last finished the deck, however he got to it (ms, 0 = never). */
 function finishedAt(app,deck){
   const s=read(APPS[app].key);
-  if(app==="base"||app==="gsee"||app==="esee")return Number(s[deck])||0;
+  if(app==="base"||app==="gsee"||app==="esee"||app==="ssee")return Number(s[deck])||0;
   if(deck==="boss"&&app!=="elec")return Number((s.boss||{}).last)||0;
   return Number(((s.decks||{})[deck]||{}).fin)||0;
 }
 /* A Watch page's score from its quick checks ("5 of 6"), if it saved one. */
-const score=x=>(x.app==="gsee"||x.app==="esee")&&read(APPS[x.app].key)[x.deck+"score"]||"";
+const score=x=>(x.app==="gsee"||x.app==="esee"||x.app==="ssee")&&read(APPS[x.app].key)[x.deck+"score"]||"";
 /* Geography and English "Ones I've missed" with nothing in the pile: nothing to do. */
 const emptyPile=(app,deck)=>deck==="missed"&&(app==="geo"||app==="eng")&&!Object.values(read(APPS[app].key).miss||{}).some(v=>v>0);
 
