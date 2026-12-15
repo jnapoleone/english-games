@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141a26">
+<title>English: morning review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Morning review for the English exam: his repeat mistakes from Dec 12-14 as small animated pictures, then 6 quick checks.
+   Facts follow the Swipe decks (test, weak, devices, dogs, macbeth, tpcastt, format). Same night-library look as point-of-view/. */
+:root{--bg:#141a26;--card:#1b2232;--card2:#232c3f;--line:#2f3a4f;--text:#ece6d6;--dim:#a3abbb;--faint:#788197;--accent:#d4b46a;--good:#7cc79a;--bad:#e98878;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);
+  padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto}
+a.back{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:18px 0 0}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,12vw,54px);line-height:1;margin:8px 0 10px}
+h1 i{color:var(--accent);font-weight:400}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:28px 0 10px}
+.lede{color:var(--dim);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.rule{border-left:4px solid var(--accent);background:var(--card2);border-radius:10px;padding:10px 12px;margin:14px 0}
+/* two-question flow */
+.flow{display:grid;gap:8px}
+.step{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.step b{color:var(--accent)}
+.arrow{text-align:center;color:var(--faint);font-size:18px;line-height:1}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ans div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:14px}
+.ans div b{display:block;font-family:var(--display);font-size:22px;color:var(--text)}
+.ans2{grid-template-columns:1fr 1fr}
+/* scene */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:10px}
+.tabs button{font:600 13px/1.2 var(--body);color:var(--dim);background:transparent;border:0;border-radius:9px;padding:9px 2px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#141a26}
+svg{display:block;width:100%;height:auto;border-radius:12px;background:#10151f}
+svg text{font:600 12px var(--body);fill:var(--text)}
+.cam,.bub,.you,.ray{transition:transform .7s ease,opacity .5s ease}
+.quote{font-family:var(--display);font-size:19px;line-height:1.4;margin:12px 2px 6px}
+.quote mark{background:none;color:var(--accent);font-weight:600;border-bottom:2px solid var(--accent)}
+.how{color:var(--dim);font-size:15px;margin:0 2px}
+/* checks */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.q p{margin:0 0 8px}
+.q p.s{font-family:var(--display);font-size:17px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opts button{font:600 14px var(--body);padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer}
+.opts button.right{border-color:var(--good);color:var(--good);background:rgba(124,199,154,.12)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);background:rgba(233,136,120,.12)}
+.why{margin:8px 0 0!important;color:var(--dim);font-size:14px}
+.score{color:var(--good);font-weight:600}
+@media (prefers-reduced-motion:reduce){.cam,.bub,.you,.ray{transition:none}}
+
+.card{margin:0 0 14px}
+.card h2{margin:0 0 4px;font-size:22px}
+.card .k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card p{margin:8px 0 0}
+svg{margin-top:8px}
+.pop{animation:pop 4s ease-in-out infinite}
+@keyframes pop{0%,15%{opacity:0;transform:scale(.6)}30%,85%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.pop,.grow,.fade{transform-box:fill-box;transform-origin:center}
+.d1{animation-delay:.4s}.d2{animation-delay:.8s}.d3{animation-delay:1.2s}.d4{animation-delay:1.6s}.d5{animation-delay:2s}.d6{animation-delay:2.4s}
+.morph{animation:morph 5s ease-in-out infinite}
+@keyframes morph{0%,25%{fill:#e98878}60%,100%{fill:#7cc79a}}
+.walk{animation:walk 5s ease-in-out infinite}
+@keyframes walk{0%,20%{transform:translateX(0)}70%,100%{transform:translateX(200px)}}
+.line{font-family:var(--display);font-size:22px;line-height:1.5;margin:10px 2px 0}
+.line .s{color:var(--text);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,30%{color:var(--text);text-shadow:none}50%,80%{color:var(--accent);text-shadow:0 0 8px rgba(212,180,106,.6)}100%{color:var(--text)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.two div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+.two b{display:block;font-family:var(--display);font-size:18px;color:var(--accent)}
+.tl{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tl li{position:relative;margin:0 0 10px;opacity:0;animation:in .6s ease forwards}
+.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl li small{display:block;color:var(--faint);font-weight:600;letter-spacing:.06em}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.tiles div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;color:var(--dim)}
+.tiles b{display:block;font-family:var(--display);font-size:24px;color:var(--text)}
+.tiles .hl{border-color:var(--accent);animation:ring 2.4s ease-in-out infinite}
+.tiles .hl b{color:var(--accent)}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(212,180,106,0)}50%{box-shadow:0 0 0 4px rgba(212,180,106,.35)}}
+.flow{margin-top:10px}
+h3{font-family:var(--display);font-weight:600;font-size:24px;margin:24px 0 10px}
+@media (prefers-reduced-motion:reduce){.pop,.morph,.walk,.line .s,.tl li,.tiles .hl{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← English review</a>
+  <p class="eyebrow">English exam · Tuesday 9:00</p>
+  <h1>Morning <i>review</i></h1>
+  <p class="lede">The things you've mixed up this week, as pictures. Look at each one, then answer 6 questions. About 10 minutes.</p>
+
+  <section class="card">
+    <span class="k">1 · Point of view</span>
+    <h2>Who's telling, and whose mind?</h2>
+    <svg viewBox="0 0 360 160" role="img" aria-label="Four panels. First person: I tell my own story. Second person: you are in the story. Third limited: he or she, and we hear only one character's thoughts. Third omniscient: he or she, and we hear every character's thoughts.">
+      <g font-size="10">
+        <text x="45" y="16" text-anchor="middle" style="fill:#d4b46a">FIRST</text><text x="135" y="16" text-anchor="middle" style="fill:#d4b46a">SECOND</text>
+        <text x="225" y="16" text-anchor="middle" style="fill:#d4b46a">THIRD</text><text x="225" y="28" text-anchor="middle" style="fill:#d4b46a">limited</text><text x="315" y="16" text-anchor="middle" style="fill:#d4b46a">THIRD</text><text x="315" y="28" text-anchor="middle" style="fill:#d4b46a">omniscient</text>
+      </g>
+      <g stroke="#2f3a4f"><line x1="90" y1="8" x2="90" y2="152"/><line x1="180" y1="8" x2="180" y2="152"/><line x1="270" y1="8" x2="270" y2="152"/></g>
+      <g fill="#a3abbb">
+        <circle cx="28" cy="100" r="11" fill="#d4b46a"/><circle cx="64" cy="100" r="11"/>
+        <circle cx="118" cy="100" r="11" fill="#d4b46a"/><circle cx="154" cy="100" r="11"/>
+        <circle cx="208" cy="100" r="11"/><circle cx="244" cy="100" r="11"/>
+        <circle cx="298" cy="100" r="11"/><circle cx="334" cy="100" r="11"/>
+      </g>
+      <g fill="#ece6d6">
+        <g class="pop"><ellipse cx="34" cy="64" rx="20" ry="13"/><text x="34" y="68" text-anchor="middle" style="fill:#141a26">I…</text></g>
+        <g class="pop d2"><ellipse cx="214" cy="64" rx="20" ry="13"/><text x="214" y="68" text-anchor="middle" style="fill:#141a26">she…</text></g>
+        <g class="pop d3"><ellipse cx="300" cy="58" rx="20" ry="13"/><text x="300" y="62" text-anchor="middle" style="fill:#141a26">she…</text></g>
+        <g class="pop d4"><ellipse cx="336" cy="74" rx="20" ry="13"/><text x="336" y="78" text-anchor="middle" style="fill:#141a26">he…</text></g>
+      </g>
+      <g class="pop d1"><text x="118" y="70" text-anchor="middle" style="font-size:15px;fill:#d4b46a">YOU</text><text x="118" y="84" text-anchor="middle" style="font-size:14px;fill:#d4b46a">↓</text></g>
+      <g font-size="10" style="fill:#a3abbb">
+        <text x="45" y="132" text-anchor="middle">"I", "me"</text><text x="45" y="146" text-anchor="middle">my own story</text>
+        <text x="135" y="132" text-anchor="middle">"you" in the</text><text x="135" y="146" text-anchor="middle">narration</text>
+        <text x="225" y="132" text-anchor="middle">"she", "he"</text><text x="225" y="146" text-anchor="middle">ONE mind</text>
+        <text x="315" y="132" text-anchor="middle">"she", "he"</text><text x="315" y="146" text-anchor="middle">EVERY mind</text>
+      </g>
+    </svg>
+    <p class="rule">Two questions: <b>Who is telling it?</b> (I, you, or he/she) Then, for he/she: <b>whose thoughts do we hear?</b> One = limited. More than one = omniscient. A "you" inside quotation marks is dialogue, not second person. And the narrator is <b>never</b> the author.</p>
+  </section>
+
+  <section class="card">
+    <span class="k">2 · Characters</span>
+    <h2>Dynamic changes. Static doesn't.</h2>
+    <svg viewBox="0 0 360 130" role="img" aria-label="A dynamic character moves from greedy to generous and changes colour. A static character stays the same.">
+      <text x="10" y="20" style="fill:#d4b46a;font-size:11px">DYNAMIC</text>
+      <line x1="50" y1="48" x2="300" y2="48" stroke="#2f3a4f" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="50" y="76" text-anchor="middle" style="font-size:11px;fill:#e98878">greedy</text><text x="250" y="76" text-anchor="middle" style="font-size:11px;fill:#7cc79a">generous</text>
+      <g class="walk"><circle class="morph" cx="50" cy="48" r="13" fill="#e98878"/></g>
+      <text x="10" y="100" style="fill:#d4b46a;font-size:11px">STATIC</text>
+      <circle cx="50" cy="114" r="10" fill="#a3abbb"/><text x="70" y="118" style="font-size:11px;fill:#a3abbb">same person at the end as at the start</text>
+    </svg>
+    <p>Scrooge starts greedy and ends generous: he changes, so he's <b>dynamic</b>.</p>
+  </section>
+
+  <section class="card">
+    <span class="k">3 · Sound devices</span>
+    <h2>Vowel or first letter?</h2>
+    <p class="line">The l<span class="s">igh</span>t of the f<span class="s">i</span>re is a s<span class="s">igh</span>t.</p>
+    <p><b>Assonance</b>: the same <b>vowel</b> sound repeats inside words (long i).</p>
+    <p class="line"><span class="s">S</span>ally <span class="s">s</span>old <span class="s">s</span>eashells.</p>
+    <p><b>Alliteration</b>: the same <b>first</b> consonant sound repeats.</p>
+    <div class="two">
+      <div><b>Simile</b>"Fear, <u>like</u> a cold hand, closed around him." Uses <b style="display:inline;font-size:inherit">like</b> or <b style="display:inline;font-size:inherit">as</b>.</div>
+      <div><b>Metaphor</b>"Fear was a cold hand." Says it <i>is</i> the thing. No like or as.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="k">4 · Motif vs symbol</span>
+    <h2>Keeps coming back vs stands for something</h2>
+    <svg viewBox="0 0 360 120" role="img" aria-label="A motif: the same thing keeps coming back through the story's chapters. A symbol: one object that stands for a bigger idea.">
+      <text x="10" y="18" style="fill:#d4b46a;font-size:11px">MOTIF: comes back again and again</text>
+      <g fill="#232c3f" stroke="#2f3a4f"><rect x="10" y="28" width="52" height="30" rx="6"/><rect x="68" y="28" width="52" height="30" rx="6"/><rect x="126" y="28" width="52" height="30" rx="6"/><rect x="184" y="28" width="52" height="30" rx="6"/><rect x="242" y="28" width="52" height="30" rx="6"/><rect x="300" y="28" width="52" height="30" rx="6"/></g>
+      <g fill="#d4b46a"><circle class="pop" cx="36" cy="43" r="7"/><circle class="pop d2" cx="152" cy="43" r="7"/><circle class="pop d4" cx="268" cy="43" r="7"/><circle class="pop d6" cx="326" cy="43" r="7"/></g>
+      <text x="10" y="84" style="fill:#d4b46a;font-size:11px">SYMBOL: one object → a bigger idea</text>
+      <circle cx="40" cy="104" r="9" fill="#d4b46a"/><text x="60" y="108" style="font-size:16px;fill:#a3abbb">→</text><rect x="84" y="92" width="110" height="24" rx="12" fill="none" stroke="#d4b46a"/><text x="139" y="108" text-anchor="middle" style="font-size:11px">a bigger idea</text>
+    </svg>
+    <p>The jade peony, Grandmama's wind chime and the albatross are <b>symbols</b>. A <b>motif</b> is something that keeps coming back in a story and carries extra meaning.</p>
+  </section>
+
+  <section class="card">
+    <span class="k">5 · Macbeth</span>
+    <h2>What happens, in order</h2>
+    <ul class="tl">
+      <li style="animation-delay:.2s"><small>ACT 1</small>The witches: Macbeth will be king.</li>
+      <li style="animation-delay:.8s"><small>ACT 2</small><b>Duncan is murdered</b>. This comes first.</li>
+      <li style="animation-delay:1.4s"><small>ACT 3, SCENE 3</small>Murderers kill Banquo, but <b>Fleance escapes</b>.</li>
+      <li style="animation-delay:2s"><small>ACT 3, SCENE 4</small><b>Banquo's ghost</b> sits in Macbeth's chair at the feast.</li>
+      <li style="animation-delay:2.6s"><small>ACT 4</small>Macbeth is safe until <b>Birnam Wood</b> comes to Dunsinane.</li>
+      <li style="animation-delay:3.2s"><small>ACT 5, SCENE 1</small><b>Lady Macbeth</b>, sleepwalking: <b>"Out, damned spot!"</b></li>
+      <li style="animation-delay:3.8s"><small>ACT 5</small>Soldiers carry branches from Birnam Wood. Macbeth falls.</li>
+    </ul>
+    <p class="rule"><b>Scene analysis, five steps:</b> 1 speaker and listener · 2 context · 3 summary · 4 poetic devices · 5 motifs and themes (worth the most). Quotes come from the <b>left page</b>, Shakespeare's original.</p>
+  </section>
+
+  <section class="card">
+    <span class="k">6 · Poetry</span>
+    <h2>TP-CASTT: Title shows up twice</h2>
+    <div class="tiles">
+      <div class="hl"><b>T</b>Title</div><div><b>P</b>Para­phrase</div><div><b>C</b>Conno­tation</div><div><b>A</b>Attitude</div><div><b>S</b>Shifts</div><div class="hl"><b>T</b>Title again</div><div class="hl"><b>T</b>Theme</div>
+    </div>
+    <p><b>Read the title first.</b> Paraphrase stays literal: just what happens, and <b>look up</b> any word you don't know. The <b>last T is Theme</b>.</p>
+  </section>
+
+  <section class="card">
+    <span class="k">7 · The exam</span>
+    <h2>Four parts</h2>
+    <ul class="tl">
+      <li style="animation-delay:.2s"><small>1 · SHORT FICTION</small>Elements of fiction, devices, hero's journey (Departure, <b>Initiation</b> = trials, allies, the abyss, Return).</li>
+      <li style="animation-delay:.6s"><small>2 · POETRY</small>TP-CASTT analysis.</li>
+      <li style="animation-delay:1s"><small>3 · FIFTEEN DOGS</small>Intro (hook, connection, summary, thesis) → <b>one argument with 3 PQEs</b> → conclusion. The thesis makes one clear argument, not a plot summary.</li>
+      <li style="animation-delay:1.4s"><small>4 · MACBETH</small><b>Two</b> scene analyses, five steps each.</li>
+    </ul>
+  </section>
+
+  <h3>Six quick questions</h3>
+  <div id="checks"></div>
+  <p class="score" id="score"></p>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+/* Quick checks: new examples of the skills he missed most (Dec 12-14). Nothing is sent. */
+const QS=[
+ ["\"You open the box. Inside, you find a key.\" What point of view?",["Second person","First person","Third limited","Third omniscient"],"Second person","\"You\" in the narration puts the reader in the story."],
+ ["\"Mia worried she would fail. Her teacher, watching, was sure she'd pass.\" What point of view?",["Third omniscient","Third limited","First person","Second person"],"Third omniscient","We hear Mia's thoughts AND the teacher's. More than one mind = omniscient."],
+ ["A character starts selfish and ends the story kind. They are…",["Dynamic","Static","Flat","The antagonist"],"Dynamic","They change, so they're dynamic."],
+ ["\"The bright night light\" repeats a long i sound inside the words. That's…",["Assonance","Alliteration","A simile","A metaphor"],"Assonance","A repeated vowel sound = assonance."],
+ ["In Macbeth, which happens first?",["Duncan is murdered","Banquo's ghost appears","Lady Macbeth sleepwalks","Birnam Wood moves"],"Duncan is murdered","Act 2. The rest come in Acts 3, 5 and 5."],
+ ["The last T in TP-CASTT stands for…",["Theme","Title","Tone","Text"],"Theme","Title comes twice (first and sixth), then Theme."]
+];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let right=0,done=0;
+$("checks").innerHTML=QS.map(([q,opts],i)=>`<div class="q" data-i="${i}"><p class="s">${i+1}. ${esc(q)}</p><div class="opts">${shuffle(opts).map(o=>`<button>${esc(o)}</button>`).join("")}</div></div>`).join("");
+document.querySelectorAll(".q").forEach(box=>{const [, ,ans,why]=QS[box.dataset.i];
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;done++;
+    const ok=b.textContent===ans;if(ok)right++;b.classList.add(ok?"right":"wrong");
+    if(!ok)[...box.querySelectorAll("button")].find(x=>x.textContent===ans).classList.add("right");
+    box.insertAdjacentHTML("beforeend",`<p class="why">${ok?"Yes. ":"Not quite. "}${esc(why)}</p>`);
+    if(done===QS.length)markDone();
+    if(done===QS.length)$("score").textContent=`${right} of ${QS.length} right.`+(right===QS.length?" Ready. Good luck!":" Look at that picture once more. Good luck!")})});
+/* Today's list: ticks this page off once every check is answered (this device only; not in parent mode).
+   Key "morning-review/" (not "exam-morning/", which Geography's page uses in the same storage). */
+function markDone(){try{if(localStorage.getItem("parent.key")||Number(localStorage.getItem("geoParent.until")||0)>Date.now())return;
+  const d=JSON.parse(localStorage.getItem("diagrams.v1")||"{}");d["morning-review/"]=Date.now();d["morning-review/score"]=right+" of "+QS.length;localStorage.setItem("diagrams.v1",JSON.stringify(d))}catch(e){}}
+try{if(sessionStorage.getItem("fromToday")){const b=document.querySelector("a.back");b.href="/english-games/today/";b.textContent="← Back to Today's English"}}catch(e){}
+</script>
+</body>
+</html>

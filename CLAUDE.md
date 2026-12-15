@@ -68,4 +68,4 @@ The content is written for a teenager reading on a phone: short, plain sentences
 
 ## Diagram pages
 
-`diagrams/<topic>/index.html` are standalone explainers (SVG + CSS), not linked from the decks or the home page; the parent shares them directly. `point-of-view/` covers the two-question method, one scene shown four ways, and six unsaved quick checks. They save and send nothing, so they do not load `sync.js` and need no `report/build.js` entry.
+`diagrams/<topic>/index.html` are standalone explainers (SVG + CSS), not linked from the decks or the home page; the parent shares them directly. `point-of-view/` and `morning-review/` (exam-morning review of his repeat mistakes) covers the two-question method, one scene shown four ways, and six unsaved quick checks. They save and send nothing, so they do not load `sync.js` and need no `report/build.js` entry.
